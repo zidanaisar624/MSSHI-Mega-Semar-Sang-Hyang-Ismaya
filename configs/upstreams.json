@@ -1555,6 +1555,71 @@
       "requires": "Tidak pernah di-vendor di repo MIT MSSHI; pengguna dapat memasang terpisah dari upstream bila menginginkan antarmuka desktop AGPL.",
       "license": "AGPL-3.0-only",
       "background_model_calls": false
+    },
+    {
+      "id": "9router",
+      "source": "https://github.com/decolua/9router",
+      "source_type": "git",
+      "revision": "5ae63d22847e07042e235b40e1d926b65e509013",
+      "verification": "primary-source/MIT-license reviewed 2026-12-01; combo patterns adapted into pure-Python 0-MB-idle scripts/msshi_combo_router.py + scripts/msshi_estimate.py (full Next.js app NOT bundled)",
+      "status": "architecture-reference",
+      "auto_start": false,
+      "domain": "token",
+      "kind": "architecture-reference",
+      "pack": "core",
+      "roles": [
+        "yukino",
+        "shizuka",
+        "val",
+        "kiki-chii",
+        "shikaku"
+      ],
+      "use_when": "Inspirasi arsitektur combo fallback, trailing-turn capability float, dan tabel harga 4-lapis; pengguna RAM besar yang menjalankan 9Router sendiri dapat menyambungkannya lewat URL loopback opsional.",
+      "requires": "Diimplementasikan secara lokal di scripts/msshi_combo_router.py (0 MB idle RAM, jev_model_routing=false); bridge eksternal 100% opsional.",
+      "license": "MIT",
+      "background_model_calls": false
+    },
+    {
+      "id": "sherlock",
+      "source": "https://github.com/sherlock-project/sherlock",
+      "source_type": "git",
+      "revision": "c588d7c8b476df9f9c84912a05d1430fb8cdcdae",
+      "verification": "primary-source/MIT-license reviewed 2026-12-01; declarative platform manifest & {?} handle expansion adapted in skills/path-to-origin (0 login/WAF/cookie bypass)",
+      "status": "bundled-wrapper",
+      "auto_start": false,
+      "domain": "creative",
+      "kind": "integration-wrapper",
+      "pack": "filmmaking",
+      "roles": [
+        "yukino",
+        "shizuka",
+        "val",
+        "kiki-chii",
+        "shikaku"
+      ],
+      "use_when": "Manifest deklaratif platform publik, regexCheck luring 0 ms, dan ekspansi {?} untuk Path to Origin (70/30 Content Lab).",
+      "requires": "Python stdlib murni di scripts/msshi_path_to_origin.py; dilarang keras melakukan bypass login/WAF atau membaca cookie.",
+      "license": "MIT",
+      "background_model_calls": false
+    },
+    {
+      "id": "triposr",
+      "source": "https://github.com/VAST-AI-Research/TripoSR",
+      "source_type": "git",
+      "revision": "107cefdc244c39106fa830359024f6a2f1c78871",
+      "verification": "primary-source/MIT-license reviewed 2026-12-01; wired into interactive Colab notebook notebooks/creative/MuZA_3D_Colab_Bridge.ipynb",
+      "status": "external-opt-in",
+      "auto_start": false,
+      "domain": "creative",
+      "kind": "colab-3d-bridge",
+      "pack": "filmmaking",
+      "roles": [
+        "kiki-chii"
+      ],
+      "use_when": "Rekonstruksi cepat 1 gambar berizin -> mesh 3D (.glb/.obj) berlisensi MIT yang aman distribusi global via Google Colab T4 gratis atau GPU lokal >= 6 GB VRAM.",
+      "requires": "Notebook Colab interaktif (dijalankan manual oleh pengguna) atau GPU >= 6 GB VRAM; laptop 4 GB tetap mendapat lembar kerja 3D luring tanpa GPU.",
+      "license": "MIT",
+      "background_model_calls": false
     }
   ]
 }

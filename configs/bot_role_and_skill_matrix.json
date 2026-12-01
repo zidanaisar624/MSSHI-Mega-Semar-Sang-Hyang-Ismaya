@@ -42,7 +42,8 @@
         "belajar-pemula",
         "anti-slop",
         "cindy-grand-plan",
-        "msshi-voice"
+        "msshi-voice",
+        "path-to-origin"
       ],
       "optional_skills": [
         "cli-anything",
@@ -107,7 +108,8 @@
         "belajar-pemula",
         "anti-slop",
         "cindy-grand-plan",
-        "msshi-voice"
+        "msshi-voice",
+        "path-to-origin"
       ],
       "optional_skills": [
         "cli-anything",
@@ -188,7 +190,8 @@
         "anti-slop",
         "cindy-grand-plan",
         "val-doi-research",
-        "msshi-voice"
+        "msshi-voice",
+        "path-to-origin"
       ],
       "optional_skills": [
         "cli-anything",
@@ -257,7 +260,8 @@
         "cindy-grand-plan",
         "meme-studio-suite",
         "msshi-voice",
-        "openverse-sound-design"
+        "openverse-sound-design",
+        "path-to-origin"
       ],
       "optional_skills": [
         "bang-motion",
@@ -366,7 +370,8 @@
         "ast-grep",
         "knip",
         "cindy-grand-plan",
-        "msshi-voice"
+        "msshi-voice",
+        "path-to-origin"
       ],
       "optional_skills": [
         "addy-agent-skills",
@@ -1460,6 +1465,18 @@
       "scope": "all"
     },
     {
+      "slug": "path-to-origin",
+      "status": "bundled",
+      "path": "skills/path-to-origin/SKILL.md",
+      "purpose": "Path to Origin (70/30 Content Lab): memetakan referensi publik secara aman (tanpa bypass login/WAF/cookie) dan mewajibkan 3 unsur orisinal pengguna sebelum Kiki-Chii memproduksi karya.",
+      "scope": "all",
+      "source": "https://github.com/sherlock-project/sherlock",
+      "kind": "integration-wrapper",
+      "integration_ids": [
+        "sherlock"
+      ]
+    },
+    {
       "slug": "persona-shizuka-yukino-shikaku",
       "status": "bundled",
       "path": "skills/persona-shizuka-yukino-shikaku/SKILL.md",
@@ -1788,7 +1805,8 @@
       "belajar-pemula",
       "anti-slop",
       "cindy-grand-plan",
-      "msshi-voice"
+      "msshi-voice",
+      "path-to-origin"
     ],
     "filmmaking": [
       "academic-plotting",
@@ -1801,7 +1819,8 @@
       "brag",
       "rea-video",
       "meme-studio-suite",
-      "openverse-sound-design"
+      "openverse-sound-design",
+      "path-to-origin"
     ],
     "business": [
       "business-sage",
@@ -2077,7 +2096,8 @@
       "sharewise",
       "belajar-pemula",
       "cindy-grand-plan",
-      "msshi-voice"
+      "msshi-voice",
+      "path-to-origin"
     ],
     "background_model_calls": false
   }

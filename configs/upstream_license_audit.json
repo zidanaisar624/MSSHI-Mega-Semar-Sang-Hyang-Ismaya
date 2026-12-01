@@ -1022,6 +1022,48 @@
       "license_url": "https://raw.githubusercontent.com/amosblomqvist/learnharness/95bb9171e68cb77dddf34f764cc10c7de0d01853/LICENSE",
       "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
       "status": "pinned_license_read; external_opt_in_only_never_vendored_in_mit_repo"
+    },
+    {
+      "id": "9router",
+      "source": "https://github.com/decolua/9router",
+      "revision": "5ae63d22847e07042e235b40e1d926b65e509013",
+      "license": "MIT",
+      "copyright_lines": [
+        "Copyright (c) 2024-2026 decolua and contributors",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_url": "https://raw.githubusercontent.com/decolua/9router/5ae63d22847e07042e235b40e1d926b65e509013/LICENSE",
+      "license_sha256": "2e51fac8d7c32794775e690e2f6af5ebe846cf7ddf6fdd8877d3e03b9656d92c",
+      "status": "pinned_license_read; architecture reference only, original stdlib combo/estimator in scripts/"
+    },
+    {
+      "id": "sherlock",
+      "source": "https://github.com/sherlock-project/sherlock",
+      "revision": "c588d7c8b476df9f9c84912a05d1430fb8cdcdae",
+      "license": "MIT",
+      "copyright_lines": [
+        "Copyright (c) 2019 Sherlock Project",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_url": "https://raw.githubusercontent.com/sherlock-project/sherlock/c588d7c8b476df9f9c84912a05d1430fb8cdcdae/LICENSE",
+      "license_sha256": "53873dd0c41a38676a1be819b10d5ae45f319d033c92723d77c85fdda587b88f",
+      "status": "pinned_license_read; original MIT manifest & 70/30 validator bundled in skills/path-to-origin with LICENSE.upstream"
+    },
+    {
+      "id": "triposr",
+      "source": "https://github.com/VAST-AI-Research/TripoSR",
+      "revision": "107cefdc244c39106fa830359024f6a2f1c78871",
+      "license": "MIT",
+      "copyright_lines": [
+        "Copyright (c) 2024 Tripo AI & Stability AI",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_url": "https://raw.githubusercontent.com/VAST-AI-Research/TripoSR/107cefdc244c39106fa830359024f6a2f1c78871/LICENSE",
+      "license_sha256": "ade0a66629bdd7e01e46b3296b3851cff0fd27989bca53da470ad6e96ed620fb",
+      "status": "pinned_license_read; external interactive Colab notebook reference only (0 weights bundled)"
     }
   ],
   "additional_runtime_terms": {

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "enabled": false,
+  "jev_model_routing": false,
+  "auto_start": false,
+  "max_fallback_attempts": 1,
+  "tokenshield_floor_usd": 1.00,
+  "sticky_session_ttl_seconds": 7200,
+  "external_router_bridge_url": "",
+  "policy_notes": {
+    "public_defaults": "All pools are empty and opt-in. Users supply their own provider, model ID, endpoint, and API key env vars.",
+    "fallback_safety": "Never switch automatically after partial response output, started tool calls, unsupported attachments, or unknown next-tier pricing.",
+    "redaction": "Client status reports label configured routes generically (e.g. 'Rute utama') and never print secrets or private URLs."
+  },
+  "pools": {
+    "combo-yukino-daily": {
+      "interaction_type": "type_1_advisor",
+      "strategy": "fallback",
+      "tiers": []
+    },
+    "combo-shizuka-planner": {
+      "interaction_type": "type_1_advisor",
+      "strategy": "fallback",
+      "tiers": []
+    },
+    "combo-val-research": {
+      "interaction_type": "type_2_council",
+      "strategy": "fusion_or_fallback",
+      "quorum_min_panel": 2,
+      "straggler_grace_ms": 8000,
+      "tiers": []
+    },
+    "combo-kiki-creative": {
+      "interaction_type": "type_2_council",
+      "strategy": "fusion_or_fallback",
+      "quorum_min_panel": 2,
+      "straggler_grace_ms": 8000,
+      "tiers": []
+    },
+    "combo-shikaku-coder": {
+      "interaction_type": "type_2_council",
+      "strategy": "fusion_or_fallback",
+      "quorum_min_panel": 2,
+      "straggler_grace_ms": 8000,
+      "tiers": []
+    }
+  }
+}

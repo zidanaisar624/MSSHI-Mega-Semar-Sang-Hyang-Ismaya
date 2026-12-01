@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "inspired_by": {
+    "repository": "https://github.com/sherlock-project/sherlock",
+    "revision": "c588d7c8b476df9f9c84912a05d1430fb8cdcdae",
+    "license": "MIT"
+  },
+  "policy": {
+    "public_only": true,
+    "allow_login_or_waf_bypass": false,
+    "allow_cookie_reading": false,
+    "nsfw_excluded_by_default": true,
+    "default_max_workers_4gb_ram": 4
+  },
+  "platforms": {
+    "youtube": {
+      "name": "YouTube",
+      "url": "https://www.youtube.com/@{}",
+      "urlMain": "https://www.youtube.com/",
+      "urlProbe": "https://www.youtube.com/oembed?url=https://www.youtube.com/@{}&format=json",
+      "regexCheck": "^[A-Za-z0-9._-]{3,30}$",
+      "errorType": "status_code",
+      "accessMode": "public_rss_oembed_or_byok_v3",
+      "nsfw": false
+    },
+    "github": {
+      "name": "GitHub",
+      "url": "https://github.com/{}",
+      "urlMain": "https://github.com/",
+      "urlProbe": "https://github.com/{}",
+      "regexCheck": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$",
+      "errorType": "status_code",
+      "accessMode": "public_head",
+      "nsfw": false
+    },
+    "medium": {
+      "name": "Medium",
+      "url": "https://medium.com/@{}",
+      "urlMain": "https://medium.com/",
+      "urlProbe": "https://medium.com/feed/@{}",
+      "regexCheck": "^[A-Za-z0-9._-]{1,30}$",
+      "errorType": "status_code",
+      "accessMode": "public_rss_feed",
+      "nsfw": false
+    },
+    "devto": {
+      "name": "DEV Community",
+      "url": "https://dev.to/{}",
+      "urlMain": "https://dev.to/",
+      "urlProbe": "https://dev.to/api/articles?username={}",
+      "regexCheck": "^[a-zA-Z0-9_]{2,30}$",
+      "errorType": "status_code",
+      "accessMode": "public_api",
+      "nsfw": false
+    },
+    "tiktok": {
+      "name": "TikTok",
+      "url": "https://www.tiktok.com/@{}",
+      "urlMain": "https://www.tiktok.com/",
+      "urlProbe": "https://www.tiktok.com/@{}",
+      "regexCheck": "^[A-Za-z0-9._]{2,24}$",
+      "errorType": "status_code",
+      "accessMode": "public_or_user_supplied_clip",
+      "nsfw": false
+    },
+    "instagram": {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/{}/",
+      "urlMain": "https://www.instagram.com/",
+      "urlProbe": "https://www.instagram.com/{}/",
+      "regexCheck": "^[A-Za-z0-9._]{1,30}$",
+      "errorType": "login_gated_fallback",
+      "accessMode": "official_api_or_user_supplied_caption_clip",
+      "nsfw": false
+    }
+  }
+}

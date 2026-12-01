@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "3.2.3",
+  "version": "3.2.4",
   "name": "MSSHI Closed-Loop Cognitive Operating System",
   "documentation": "docs/SISTEM_INTERAKSI_CERDAS_MSSHI.md",
   "principles": {
@@ -100,7 +100,8 @@
         "cindy-grand-plan",
         "higgsfield-skills",
         "meme-studio-suite",
-        "openverse-sound-design"
+        "openverse-sound-design",
+        "path-to-origin"
       ],
       "standards": [
         "Always start with Concepting First and require human review before heavy rendering.",
@@ -705,6 +706,12 @@
       "lead_bot": "shizuka",
       "load_mode": "core_always_light"
     },
+    "path-to-origin": {
+      "mission": "3_konten_kreasi",
+      "pillar": "governance_and_routing",
+      "lead_bot": "kiki-chii",
+      "load_mode": "on_demand_skill"
+    },
     "persona-shizuka-yukino-shikaku": {
       "mission": "1_belajar_jadi_guru",
       "pillar": "governance_and_routing",
@@ -1014,7 +1021,10 @@
         "msshi learn",
         "msshi find",
         "msshi upstreams",
-        "msshi doi"
+        "msshi doi",
+        "msshi estimate",
+        "msshi combo",
+        "msshi origin"
       ],
       "rule": "All optional runtimes live isolated under msshi-private/, require explicit user installation, perform 0 background model calls, and never mutate provider/model/SOUL."
     },
@@ -1068,7 +1078,7 @@
       "privacy": "3_konten_kreasi",
       "education": "1_belajar_jadi_guru"
     },
-    "expected_upstream_count": 79,
+    "expected_upstream_count": 82,
     "governed_upstream_ids": [
       "higgsfield-skills",
       "remotion-skills",
@@ -1148,7 +1158,10 @@
       "createa-meme-skill",
       "hermes-talk",
       "openverse",
-      "learnharness"
+      "learnharness",
+      "9router",
+      "sherlock",
+      "triposr"
     ]
   }
 }

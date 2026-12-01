@@ -256,6 +256,20 @@
       "provider_model_mutation": false,
       "mandatory_attribution_sidecar": true,
       "purpose": "Pencarian audio berlisensi terbuka Rp0 (SFX, foley, ambien, musik) via Openverse API untuk Kiki-Chii."
+    },
+    "path-to-origin": {
+      "roles": [
+        "yukino",
+        "shizuka",
+        "val",
+        "kiki-chii",
+        "shikaku"
+      ],
+      "activation": "on_reference_to_original_brief",
+      "auto_open_on_boot": false,
+      "provider_model_mutation": false,
+      "allow_login_or_waf_bypass": false,
+      "purpose": "Validasi brief 3-unsur 70/30 Path to Origin & handoff Val->Kiki-Chii + lembar kerja 3D luring."
     }
   },
   "contextual_integrations": {

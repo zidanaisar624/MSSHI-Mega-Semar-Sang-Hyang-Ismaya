@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "description": "User-editable 4-layer local pricing catalog for MSSHI Pre-Flight Cost Estimator (msshi estimate). Unlisted or null entries MUST remain UNKNOWN_RATE and never coerce to $0.",
+  "currency_display": "IDR",
+  "usd_to_idr_rate": 16000,
+  "fx_rate_date": "2026-12-01",
+  "pricing_source_note": "Simulated local reference table; update with your own provider rates.",
+  "tokenshield_reserve_usd": 1.00,
+  "verified_free_namespaces": [
+    "ollama/",
+    "lmstudio/",
+    "local/",
+    "offline/"
+  ],
+  "provider_pricing_per_1m_usd": {},
+  "model_pricing_per_1m_usd": {
+    "example-tier1-heavy": {
+      "input": 2.50,
+      "output": 10.00,
+      "cached": 0.25,
+      "source": "example_placeholder"
+    },
+    "example-tier2-saver": {
+      "input": 0.30,
+      "output": 1.20,
+      "cached": 0.03,
+      "source": "example_placeholder"
+    },
+    "local/verified-free": {
+      "input": 0.00,
+      "output": 0.00,
+      "cached": 0.00,
+      "verified_free": true,
+      "source": "local_offline_tool"
+    }
+  },
+  "pattern_pricing_per_1m_usd": {}
+}

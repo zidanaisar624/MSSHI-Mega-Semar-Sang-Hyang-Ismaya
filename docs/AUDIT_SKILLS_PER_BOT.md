@@ -2,15 +2,15 @@
 
 Sumber: [matriks bot](../configs/bot_role_and_skill_matrix.json). Jalankan `python scripts/render_bot_audit.py` setelah mengubah matriks.
 
-Katalog berisi **84 skill bundel** dan **67 rujukan eksternal**. Skill bundel disertakan sebagai file instruksi. Rujukan eksternal menunjukkan kemampuan yang dituju dan perlu disiapkan terpisah sesuai host, izin, dan dependensi.
+Katalog berisi **85 skill bundel** dan **67 rujukan eksternal**. Skill bundel disertakan sebagai file instruksi. Rujukan eksternal menunjukkan kemampuan yang dituju dan perlu disiapkan terpisah sesuai host, izin, dan dependensi.
 
 | Bot | Mandat | Bundel | Rujukan eksternal |
 | --- | --- | ---: | ---: |
-| Yukino Yukinoshita | Partner ideasi awal dan penampung ide | 29 | 8 |
-| Sensei Shizuka Hiratsuka | Mastermind dan penerjemah hasil riset Val | 33 | 8 |
-| Val | Spesialis riset murni, literatur S1–S3, dan intelijen data | 46 | 13 |
-| Kiki-Chii | One-Woman Creative Studio | 30 | 50 |
-| Shikaku Nara | Spesialis pemrograman, vibecoding, dan keamanan siber | 37 | 31 |
+| Yukino Yukinoshita | Partner ideasi awal dan penampung ide | 30 | 8 |
+| Sensei Shizuka Hiratsuka | Mastermind dan penerjemah hasil riset Val | 34 | 8 |
+| Val | Spesialis riset murni, literatur S1–S3, dan intelijen data | 47 | 13 |
+| Kiki-Chii | One-Woman Creative Studio | 31 | 50 |
+| Shikaku Nara | Spesialis pemrograman, vibecoding, dan keamanan siber | 38 | 31 |
 
 ## Yukino Yukinoshita
 
@@ -47,6 +47,7 @@ Ide mentah, prioritas, energi, pilihan, dan pertanyaan untuk Shizuka. [Baca pers
 | [`anti-slop`](../skills/anti-slop/SKILL.md) | Bundel | Filter kualitas lintas 5 bot untuk mencegah klise AI, basa-basi generik, antarmuka template seragam, dan boilerplate kode berulang. |
 | [`cindy-grand-plan`](../skills/cindy-grand-plan/SKILL.md) | Bundel | Tampilkan Peta Perencanaan Besar interaktif lintas-bot dan skill khusus saat pengguna meminta perencanaan besar agar pengguna dapat mengoreksi rencana sendiri sebelum eksekusi berat. |
 | [`msshi-voice`](../skills/msshi-voice/SKILL.md) | Bundel | MSSHIVoice: percakapan suara langsung dengan Hermes (hermes-talk cascade + OmniVoice prosodi lokal) yang mempertahankan persona tiap bot, kode/tautan di chat, dan batas lisensi. |
+| [`path-to-origin`](../skills/path-to-origin/SKILL.md) | Bundel | Path to Origin (70/30 Content Lab): memetakan referensi publik secara aman (tanpa bypass login/WAF/cookie) dan mewajibkan 3 unsur orisinal pengguna sebelum Kiki-Chii memproduksi karya. |
 | [`cli-anything`](https://github.com/HKUDS/CLI-Anything) | Eksternal | Memanggil CLI atau aplikasi melalui adapter yang dipilih untuk tugas aktif. |
 | [`cli-anything-catalog`](https://clianything.cc/) | Eksternal | Direktori untuk menemukan adapter CLI yang relevan dengan tugas. |
 | [`graphify`](https://github.com/Graphify-Labs/graphify) | Eksternal | Membuat peta struktur proyek untuk penelusuran konteks. |
@@ -95,6 +96,7 @@ Strategi, delegasi, pemilihan alur kerja, dan penjelasan akhir kepada pengguna. 
 | [`anti-slop`](../skills/anti-slop/SKILL.md) | Bundel | Filter kualitas lintas 5 bot untuk mencegah klise AI, basa-basi generik, antarmuka template seragam, dan boilerplate kode berulang. |
 | [`cindy-grand-plan`](../skills/cindy-grand-plan/SKILL.md) | Bundel | Tampilkan Peta Perencanaan Besar interaktif lintas-bot dan skill khusus saat pengguna meminta perencanaan besar agar pengguna dapat mengoreksi rencana sendiri sebelum eksekusi berat. |
 | [`msshi-voice`](../skills/msshi-voice/SKILL.md) | Bundel | MSSHIVoice: percakapan suara langsung dengan Hermes (hermes-talk cascade + OmniVoice prosodi lokal) yang mempertahankan persona tiap bot, kode/tautan di chat, dan batas lisensi. |
+| [`path-to-origin`](../skills/path-to-origin/SKILL.md) | Bundel | Path to Origin (70/30 Content Lab): memetakan referensi publik secara aman (tanpa bypass login/WAF/cookie) dan mewajibkan 3 unsur orisinal pengguna sebelum Kiki-Chii memproduksi karya. |
 | [`cli-anything`](https://github.com/HKUDS/CLI-Anything) | Eksternal | Memanggil CLI atau aplikasi melalui adapter yang dipilih untuk tugas aktif. |
 | [`cli-anything-catalog`](https://clianything.cc/) | Eksternal | Direktori untuk menemukan adapter CLI yang relevan dengan tugas. |
 | [`graphify`](https://github.com/Graphify-Labs/graphify) | Eksternal | Membuat peta struktur proyek untuk penelusuran konteks. |
@@ -156,6 +158,7 @@ Bukti, metode, batas kepastian, serta dossier untuk Shizuka. [Baca persona](../c
 | [`cindy-grand-plan`](../skills/cindy-grand-plan/SKILL.md) | Bundel | Tampilkan Peta Perencanaan Besar interaktif lintas-bot dan skill khusus saat pengguna meminta perencanaan besar agar pengguna dapat mengoreksi rencana sendiri sebelum eksekusi berat. |
 | [`val-doi-research`](../skills/val-doi-research/SKILL.md) | Bundel | Khusus Val: Engine Riset Akademik 2-Lapis berbasis DOI & Searching Paper (OpenAlex, Unpaywall, Crossref, Semantic Scholar, arXiv, PubMed, Europe PMC, IA Scholar + Green-OA Preprint Resolver + Elsevier Scopus/ScienceDirect BYOK opsional) yang terhubung langsung ke muza-skripsi-template v1.2. |
 | [`msshi-voice`](../skills/msshi-voice/SKILL.md) | Bundel | MSSHIVoice: percakapan suara langsung dengan Hermes (hermes-talk cascade + OmniVoice prosodi lokal) yang mempertahankan persona tiap bot, kode/tautan di chat, dan batas lisensi. |
+| [`path-to-origin`](../skills/path-to-origin/SKILL.md) | Bundel | Path to Origin (70/30 Content Lab): memetakan referensi publik secara aman (tanpa bypass login/WAF/cookie) dan mewajibkan 3 unsur orisinal pengguna sebelum Kiki-Chii memproduksi karya. |
 | [`cli-anything`](https://github.com/HKUDS/CLI-Anything) | Eksternal | Memanggil CLI atau aplikasi melalui adapter yang dipilih untuk tugas aktif. |
 | [`cli-anything-catalog`](https://clianything.cc/) | Eksternal | Direktori untuk menemukan adapter CLI yang relevan dengan tugas. |
 | [`gpt-researcher`](https://github.com/assafelovic/gpt-researcher) | Eksternal | Mengumpulkan dan menyusun bahan riset; Val memeriksa sumber sebelum penyerahan. |
@@ -206,6 +209,7 @@ Konsep, produksi kreatif, identitas visual, dan penyerahan aset. [Baca persona](
 | [`meme-studio-suite`](../skills/meme-studio-suite/SKILL.md) | Bundel | Studio pembuatan meme Rp0 khusus Kiki-Chii (memegen.link tanpa API key, 27+ template programmer Pillow/YAML, pola viral + A/B 6 dimensi lokal tanpa layanan berbayar, serta caption-craft). |
 | [`msshi-voice`](../skills/msshi-voice/SKILL.md) | Bundel | MSSHIVoice: percakapan suara langsung dengan Hermes (hermes-talk cascade + OmniVoice prosodi lokal) yang mempertahankan persona tiap bot, kode/tautan di chat, dan batas lisensi. |
 | [`openverse-sound-design`](../skills/openverse-sound-design/SKILL.md) | Bundel | Sound design berlisensi terbuka Rp0 untuk Kiki-Chii via Openverse API (SFX, foley, ambien, musik CC) lengkap dengan filter komersial & cue sheet atribusi wajib. |
+| [`path-to-origin`](../skills/path-to-origin/SKILL.md) | Bundel | Path to Origin (70/30 Content Lab): memetakan referensi publik secara aman (tanpa bypass login/WAF/cookie) dan mewajibkan 3 unsur orisinal pengguna sebelum Kiki-Chii memproduksi karya. |
 | [`bang-motion`](https://github.com/bangtutorial/bang-motion) | Eksternal | Memandu motion graphics berbasis kode sesuai brief. |
 | [`barty-motion-graphics`](https://github.com/Barty-Bart/motion-graphics) | Eksternal | Memandu komposisi grafis gerak dan animasi berbasis kode. |
 | [`better-design`](https://github.com/marvkr/better-design) | Eksternal | Membantu tinjauan kualitas dan hierarki desain. |
@@ -300,6 +304,7 @@ Arsitektur, kode, pengujian, serta pemeriksaan keamanan dalam lingkup yang diizi
 | [`knip`](../skills/knip/SKILL.md) | Bundel | Pendeteksi deterministik berkas mati, ekspor/tipe tak terpakai, dan dependensi yatim pada proyek JS/TS & monorepo (webpro-nl/knip) khusus Coder. |
 | [`cindy-grand-plan`](../skills/cindy-grand-plan/SKILL.md) | Bundel | Tampilkan Peta Perencanaan Besar interaktif lintas-bot dan skill khusus saat pengguna meminta perencanaan besar agar pengguna dapat mengoreksi rencana sendiri sebelum eksekusi berat. |
 | [`msshi-voice`](../skills/msshi-voice/SKILL.md) | Bundel | MSSHIVoice: percakapan suara langsung dengan Hermes (hermes-talk cascade + OmniVoice prosodi lokal) yang mempertahankan persona tiap bot, kode/tautan di chat, dan batas lisensi. |
+| [`path-to-origin`](../skills/path-to-origin/SKILL.md) | Bundel | Path to Origin (70/30 Content Lab): memetakan referensi publik secara aman (tanpa bypass login/WAF/cookie) dan mewajibkan 3 unsur orisinal pengguna sebelum Kiki-Chii memproduksi karya. |
 | [`addy-agent-skills`](https://github.com/addyosmani/agent-skills) | Eksternal | Menerapkan praktik engineering pada implementasi dan review. |
 | [`awesome-copilot`](https://github.com/github/awesome-copilot) | Eksternal | Memilih contoh instruksi dan praktik pengembangan yang dapat diadaptasi. |
 | [`bang-motion`](https://github.com/bangtutorial/bang-motion) | Eksternal | Memandu motion graphics berbasis kode sesuai brief. |
@@ -336,7 +341,7 @@ Arsitektur, kode, pengujian, serta pemeriksaan keamanan dalam lingkup yang diizi
 
 ### Semua bot
 
-- **Yukino Yukinoshita, Sensei Shizuka Hiratsuka, Val, Kiki-Chii, Shikaku Nara** — [`anti-slop`](../skills/anti-slop/SKILL.md), [`belajar-pemula`](../skills/belajar-pemula/SKILL.md), [`career-ops`](../skills/career-ops/SKILL.md), [`cindy-grand-plan`](../skills/cindy-grand-plan/SKILL.md), [`cli-anything`](https://github.com/HKUDS/CLI-Anything), [`cli-anything-catalog`](https://clianything.cc/), [`cli-anything-universal-bridge`](../skills/cli-anything-universal-bridge/SKILL.md), [`graphify`](https://github.com/Graphify-Labs/graphify), [`harness2`](../skills/harness2/SKILL.md), [`hermes-jev-skills`](https://github.com/kerpopule/hermes-jev-skills), [`humanizer-en`](../skills/humanizer-en/SKILL.md), [`humanizer-indonesia`](../skills/humanizer-indonesia/SKILL.md), [`match-my-writing-style`](../skills/match-my-writing-style/SKILL.md), [`mattpocock-engineering`](../skills/mattpocock-engineering/SKILL.md), [`msshi-voice`](../skills/msshi-voice/SKILL.md), [`parenting-6d-gad-mdd`](../skills/parenting-6d-gad-mdd/SKILL.md), [`persona-shizuka-yukino-shikaku`](../skills/persona-shizuka-yukino-shikaku/SKILL.md), [`remote-jobs`](../skills/remote-jobs/SKILL.md), [`sharewise`](../skills/sharewise/SKILL.md), [`spacewise`](../skills/spacewise/SKILL.md), [`token-monitor`](https://github.com/Javis603/token-monitor), `tokenshield`, [`tokentracker`](https://github.com/xiufengsun/TokenTracker), [`unlimited-ocr`](https://github.com/baidu/Unlimited-OCR), [`unlimited-ocr-2`](../skills/unlimited-ocr-2/SKILL.md)
+- **Yukino Yukinoshita, Sensei Shizuka Hiratsuka, Val, Kiki-Chii, Shikaku Nara** — [`anti-slop`](../skills/anti-slop/SKILL.md), [`belajar-pemula`](../skills/belajar-pemula/SKILL.md), [`career-ops`](../skills/career-ops/SKILL.md), [`cindy-grand-plan`](../skills/cindy-grand-plan/SKILL.md), [`cli-anything`](https://github.com/HKUDS/CLI-Anything), [`cli-anything-catalog`](https://clianything.cc/), [`cli-anything-universal-bridge`](../skills/cli-anything-universal-bridge/SKILL.md), [`graphify`](https://github.com/Graphify-Labs/graphify), [`harness2`](../skills/harness2/SKILL.md), [`hermes-jev-skills`](https://github.com/kerpopule/hermes-jev-skills), [`humanizer-en`](../skills/humanizer-en/SKILL.md), [`humanizer-indonesia`](../skills/humanizer-indonesia/SKILL.md), [`match-my-writing-style`](../skills/match-my-writing-style/SKILL.md), [`mattpocock-engineering`](../skills/mattpocock-engineering/SKILL.md), [`msshi-voice`](../skills/msshi-voice/SKILL.md), [`parenting-6d-gad-mdd`](../skills/parenting-6d-gad-mdd/SKILL.md), [`path-to-origin`](../skills/path-to-origin/SKILL.md), [`persona-shizuka-yukino-shikaku`](../skills/persona-shizuka-yukino-shikaku/SKILL.md), [`remote-jobs`](../skills/remote-jobs/SKILL.md), [`sharewise`](../skills/sharewise/SKILL.md), [`spacewise`](../skills/spacewise/SKILL.md), [`token-monitor`](https://github.com/Javis603/token-monitor), `tokenshield`, [`tokentracker`](https://github.com/xiufengsun/TokenTracker), [`unlimited-ocr`](https://github.com/baidu/Unlimited-OCR), [`unlimited-ocr-2`](../skills/unlimited-ocr-2/SKILL.md)
 
 ### Beberapa bot
 

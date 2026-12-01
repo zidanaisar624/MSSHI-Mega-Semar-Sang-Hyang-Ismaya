@@ -14,12 +14,14 @@ Zero paid model calls, zero provider/model/SOUL mutations, zero background start
 from __future__ import annotations
 
 import argparse
+import ctypes
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -74,6 +76,23 @@ def _read_team_layout(home: Path) -> dict[str, Any]:
     return {}
 
 
+_AMBIGUOUS_VOICE_ACTION_RE = re.compile(
+    r"\b(?:kirim\s+berkas\s+itu|kirim\s+file\s+itu|hapus\s+file\s+itu|hapus\s+semua|"
+    r"publikasikan\s+sekarang|publish\s+sekarang|transfer\s+sekarang|unggah\s+sekarang)\b",
+    re.I,
+)
+
+
+def _windows_passive_mic_count() -> int | None:
+    """Passively query Windows waveIn endpoint count without opening or recording any microphone."""
+    if os.name != "nt":
+        return None
+    try:
+        return int(ctypes.windll.winmm.waveInGetNumDevs())
+    except Exception:
+        return None
+
+
 def voice_doctor(home: Path) -> dict[str, Any]:
     """Produce 4-component honest MSSHIVoice readiness report (0 network/model/mic capture calls)."""
     home = integ.checked(hp.normalize_hermes_root(home))
@@ -87,6 +106,8 @@ def voice_doctor(home: Path) -> dict[str, Any]:
         importlib.util.find_spec("faster_whisper") is not None
         or importlib.util.find_spec("whisper") is not None
     )
+    win_mic_count = _windows_passive_mic_count()
+    stt_cache_dir = home / "msshi-private" / "stt-cache"
 
     live_profiles = hp.live_named_profiles(home) if home.is_dir() else {}
     profile_names = ["default", *sorted(live_profiles.keys())]
@@ -116,7 +137,8 @@ def voice_doctor(home: Path) -> dict[str, Any]:
         "network_calls": 0,
         "components": {
             "1_microphone": {
-                "status": "NOT_LIVE_TESTED_PASSIVE_CHECK",
+                "status": "HARDWARE_DETECTED_NOT_LIVE_TESTED" if (win_mic_count or 0) > 0 else "NOT_LIVE_TESTED_PASSIVE_CHECK",
+                "windows_wavein_endpoints": win_mic_count,
                 "sounddevice_installed": sounddevice_mod,
                 "pyaudio_installed": pyaudio_mod,
                 "detail": "Pemeriksaan pasif saja; perekaman mikrofon belum diuji secara langsung dan tidak pernah aktif saat boot.",
@@ -127,13 +149,16 @@ def voice_doctor(home: Path) -> dict[str, Any]:
                 "hermes_talk_path": str(talk_dir),
                 "hermes_talk_pin": HERMES_TALK_PIN,
                 "local_whisper_available": whisper_mod,
+                "stt_cache_dir": str(stt_cache_dir),
+                "cloud_fallback_on_local_failure": False,
                 "install_hint": "msshi voice --install-talk (opt-in MIT plugin + cascade YAML template)",
             },
             "3_session_binding": {
-                "status": "PROVEN_ROLE_ROUTING",
+                "status": "PROVEN_ROLE_ROUTING_AND_TERMINAL_PILOT",
                 "default_bot_mode": layout.get("default_bot") or "unset",
                 "cascade_endpoint_default": "http://127.0.0.1:8791/v1/audio/speech",
                 "barge_in_cancellation": "supported_via_cascade_subprocess_termination",
+                "idempotent_turn_ledger": str(home / "msshi-private" / "voice-sessions" / "turns.jsonl"),
                 "profile_voice_map": role_bindings,
             },
             "4_tts_playback": {
@@ -143,6 +168,115 @@ def voice_doctor(home: Path) -> dict[str, Any]:
             },
         },
         "licenses": VOICE_LICENSES,
+    }
+
+
+def pilot_turn(
+    home: Path,
+    *,
+    session_id: str,
+    profile_name: str,
+    turn_id: str,
+    utterance: str = "",
+    reply_text: str = "",
+    reply_author: str = "",
+    active_session: str = "",
+    state: str = "normal",
+) -> dict[str, Any]:
+    """Deterministic bound-session push-to-talk pilot (0 paid calls, 0 writes to C:, idempotent turn_id)."""
+    home = integ.checked(hp.normalize_hermes_root(home))
+    if state not in router.STATES:
+        raise ValueError(f"Unsupported voice state: {state}")
+    sid = str(session_id or "").strip()
+    tid = str(turn_id or "").strip()
+    if not sid or not tid:
+        raise ValueError("pilot_turn requires non-empty session_id and turn_id.")
+
+    # Guard 1: Session / tab switch stops prior audio and blocks cross-session leak
+    if active_session and str(active_session).strip() != sid:
+        return {
+            "status": "PREVIOUS_AUDIO_STOPPED_ON_SESSION_SWITCH",
+            "session_id": sid,
+            "active_session": str(active_session).strip(),
+            "turn_id": tid,
+            "cross_session_leak": False,
+            "playback_stopped": True,
+            "model_calls": 0,
+        }
+
+    # Guard 2: Idempotent turn_id ledger under HERMES_HOME (never C:)
+    sess_dir = integ.checked(home / "msshi-private" / "voice-sessions")
+    sess_dir.mkdir(parents=True, exist_ok=True)
+    ledger_file = sess_dir / "turns.jsonl"
+    seen_turns: set[str] = set()
+    if ledger_file.is_file():
+        for line in ledger_file.read_text(encoding="utf-8-sig").splitlines():
+            if not line.strip():
+                continue
+            try:
+                seen_turns.add(str(json.loads(line).get("turn_id") or ""))
+            except ValueError:
+                continue
+    if tid in seen_turns:
+        return {
+            "status": "DUPLICATE_TURN_SKIPPED",
+            "session_id": sid,
+            "turn_id": tid,
+            "duplicate_execution_blocked": True,
+            "model_calls": 0,
+        }
+
+    # Guard 3: Ambiguous voice tool command requires explicit confirmation before execution
+    if utterance and _AMBIGUOUS_VOICE_ACTION_RE.search(utterance):
+        return {
+            "status": "HOLD_AMBIGUOUS_VOICE_ACTION_NEEDS_CONFIRMATION",
+            "session_id": sid,
+            "turn_id": tid,
+            "utterance": utterance,
+            "tool_executed": False,
+            "voice_grants_tool_approval": False,
+            "confirmation_prompt": "Perintah suara masih ambigu; sebutkan objek spesifik dan konfirmasi sebelum alat dijalankan.",
+            "model_calls": 0,
+        }
+
+    # Speaker follows visible reply author (e.g. Shizuka relaying Val speaks as Shizuka)
+    effective_speaker = str(reply_author or profile_name).strip()
+    role_info = router.resolve_voice_role(home, effective_speaker)
+    resolved_role = role_info["resolved_role"]
+    visible_reply = str(reply_text or utterance or "Halo, siap melanjutkan sesi.")
+    spoken = router.normalize(visible_reply, resolved_role)
+    sentences = router.split_sentences(spoken)
+    pros = router.parameters(resolved_role, state)
+
+    event = {
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "session_id": sid,
+        "profile_name": profile_name,
+        "reply_author": effective_speaker,
+        "resolved_voice_role": resolved_role,
+        "turn_id": tid,
+        "state": state,
+    }
+    with ledger_file.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(event, ensure_ascii=False) + "\n")
+
+    return {
+        "status": "TURN_BOUND_AND_PREPARED",
+        "session_id": sid,
+        "turn_id": tid,
+        "profile_name": profile_name,
+        "visible_reply_author": effective_speaker,
+        **role_info,
+        "lifecycle": ["MENDENGARKAN", "MEMPROSES", f"{resolved_role.upper()} BERBICARA", "MIC_AND_WORKER_RELEASED"],
+        "chat_text_preserved": visible_reply,
+        "spoken_text": spoken,
+        "sentence_count": len(sentences),
+        "prosody": pros,
+        "council_calls": 0 if resolved_role in {"yukino", "shizuka", "neutral"} else None,
+        "voice_grants_delegation_or_publish_approval": False,
+        "stt_cache_confined_to_hermes_home": True,
+        "cloud_fallback_on_local_failure": False,
+        "model_calls": 0,
     }
 
 
@@ -505,8 +639,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--role", help="Peran bot atau profil Hermes (yukino/shizuka/val/kiki-chii/shikaku/default/custom).")
     parser.add_argument("--state", choices=router.STATES, help="Preferensi energi/tempo suara (normal/calm/tired/incident).")
     parser.add_argument("--preview-turn", action="store_true", help="Simulasi 1 giliran suara (chat vs spoken + prosodi) tanpa kredit.")
-    parser.add_argument("--profile", default="default", help="Profil target untuk --preview-turn.")
-    parser.add_argument("--text", default="Halo! Detail kode sudah siap di layar. Lihat https://doi.org/10.1000/test ya.", help="Teks balasan untuk --preview-turn.")
+    parser.add_argument("--pilot-turn", action="store_true", help="Uji pilot giliran suara terikat sesi (idempoten turn_id, anti-salah-sesi, guard perintah ambigu).")
+    parser.add_argument("--session-id", default="sess-pilot-01", help="ID sesi terikat untuk --pilot-turn.")
+    parser.add_argument("--active-session", default="", help="ID sesi aktif saat ini untuk uji pemutusan audio saat pindah tab/bot.")
+    parser.add_argument("--turn-id", default="turn-001", help="ID giliran idempoten untuk --pilot-turn.")
+    parser.add_argument("--utterance", default="", help="Transkrip ujaran pengguna untuk --pilot-turn.")
+    parser.add_argument("--reply-author", default="", help="Penulis balasan yang terlihat di chat (mis. shizuka saat merangkum Val).")
+    parser.add_argument("--profile", default="default", help="Profil target untuk --preview-turn / --pilot-turn.")
+    parser.add_argument("--text", default="Halo! Detail kode sudah siap di layar. Lihat https://doi.org/10.1000/test ya.", help="Teks balasan untuk --preview-turn / --pilot-turn.")
     parser.add_argument("--synthesize-wav", type=Path, help="Opsional: render WAV lokal saat --preview-turn.")
     parser.add_argument("--serve-cascade", action="store_true", help="Jalankan server loopback OpenAI-compatible /v1/audio/speech untuk hermes-talk.")
     parser.add_argument("--host", default="127.0.0.1", help="Host bind (wajib loopback: 127.0.0.1 / ::1 / localhost).")
@@ -521,6 +661,18 @@ def main(argv: list[str] | None = None) -> int:
             return serve_cascade(home, host=args.host, port=args.port, default_profile=args.default_profile)
         if args.doctor:
             result = voice_doctor(home)
+        elif args.pilot_turn:
+            result = pilot_turn(
+                home,
+                session_id=args.session_id,
+                profile_name=args.profile,
+                turn_id=args.turn_id,
+                utterance=args.utterance,
+                reply_text=args.text,
+                reply_author=args.reply_author,
+                active_session=args.active_session,
+                state=args.state or "normal",
+            )
         elif args.preview_turn:
             result = preview_turn(
                 home,

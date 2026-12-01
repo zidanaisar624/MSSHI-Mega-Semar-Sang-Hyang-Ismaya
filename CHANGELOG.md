@@ -1,5 +1,16 @@
 # Changelog MSSHI
 
+## v3.2.4 - 2026-12-01
+
+- Added **Pre-Flight Token & Cost Estimator, Atomic Shared-Balance Ledger, & 60-Example Indonesian Active-Turn Classifier (`scripts/msshi_estimate.py`, `configs/model_pricing.json`, `configs/benchmarks/id_turn_calibration_60.json`, CLI `msshi estimate`)**:
+  - Displays **remaining balance after task on line 1** (`Rp` & `USD`), separates `HOLD_UNKNOWN_COST` (*"Biaya belum diketahui"* for unlisted/`null` rates) from `ALLOW_FREE_LOCAL` (`$0` local tools), and provides non-sending `--recalc-single-bot` recalculation.
+  - Enforces cross-process file-locked atomic reservations on shared credits (`$1.00` TokenShield minimum reserve) plus `cancel-after-send` unreconciled holds until reconciled.
+  - Scores ONLY the active post-trim turn (`0–2` light, `3–5` standard, `6+` heavy) with Indonesian venting/negation guards and hard execution locks (`0` Council calls on Yukino/Shizuka and Light 4 GB mode), verified against 60 labeled Indonesian conversations (`msshi estimate --benchmark-60 --json`).
+- Added **Sovereign Local Combo Router (`scripts/msshi_combo_router.py`, `configs/combo_pools.json`, CLI `msshi combo`)** inspired by MIT `decolua/9router` (`5ae63d22`): `0 MB` idle RAM, `enabled: false` & `jev_model_routing: false` locked, trailing-turn capability detection (`vision`/`pdf`/`audioInput`/`videoInput`), max `1` fallback attempt with stop-on-partial-output/tool-start/unknown-rate guards, redacted client view (*"Rute utama"*), and loopback-only capability probe.
+- Added **Path to Origin (`skills/path-to-origin/`, `scripts/msshi_path_to_origin.py`, CLI `msshi origin`)** across all 5 bots (`85` bundled skills = `54` core + `31` wrappers, `82` pinned upstreams, `0` orphans): Sherlock-inspired (`c588d7c8`, MIT) declarative platform manifest (`regexCheck`, `{?}` expansion, `0` login/WAF/cookie bypass, `"belum dapat diperiksa"` labeling), strict 3-element `70/30 Origin Gate` validator (`brief_sha256` binding, `0` scripts on verbatim clone, single consolidated Shizuka relay question, unapproved second-Council block, idempotent `request_id`), and offline zero-GPU 3D worksheet generator (`msshi origin 3d-worksheet`).
+- Added **Kiki-Chii Rp0 3D Interactive Colab Bridge (`notebooks/creative/MuZA_3D_Colab_Bridge.ipynb`)** pinning MIT `VAST-AI-Research/TripoSR` (`107cefdc`) for global-safe single-image `.glb`/`.obj` generation alongside optional `Hunyuan3D 2.0` geometry-first workflow with explicit EU/UK/South Korea territory license notices.
+- Upgraded **`MSSHIVoice` (`scripts/msshi_voice.py`)** with passive Windows `winmm.waveInGetNumDevs()` endpoint detection in `--doctor --json`, D:-confined STT cache path, and bound-session terminal pilot (`--pilot-turn`: idempotent `turn_id` ledger, session-switch audio cancellation, ambiguous voice command confirmation guard, and visible reply-author persona binding).
+
 ## v3.2.3 - 2026-12-01
 
 - Added **MSSHIVoice (`skills/msshi-voice/` + `scripts/msshi_voice.py` + upgraded `scripts/omnivoice_prosody_router.py`)** across all 5 bots in all presets (`muza-preset`, `academic-mahasiswa`, `academic-dosen`, `solo`, `core`):
