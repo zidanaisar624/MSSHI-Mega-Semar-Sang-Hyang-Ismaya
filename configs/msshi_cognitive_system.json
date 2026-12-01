@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "3.2.2",
+  "version": "3.2.3",
   "name": "MSSHI Closed-Loop Cognitive Operating System",
   "documentation": "docs/SISTEM_INTERAKSI_CERDAS_MSSHI.md",
   "principles": {
@@ -33,7 +33,8 @@
         "harness2",
         "belajar-pemula",
         "anti-slop",
-        "cindy-grand-plan"
+        "cindy-grand-plan",
+        "msshi-voice"
       ],
       "pedagogy": [
         "Diagnose learner level and energy before lecturing to save tokens.",
@@ -98,7 +99,8 @@
         "anti-slop",
         "cindy-grand-plan",
         "higgsfield-skills",
-        "meme-studio-suite"
+        "meme-studio-suite",
+        "openverse-sound-design"
       ],
       "standards": [
         "Always start with Concepting First and require human review before heavy rendering.",
@@ -147,7 +149,8 @@
         "focus-my-energy",
         "prep-for-meetings",
         "prep-for-meetings-2",
-        "anti-slop"
+        "anti-slop",
+        "msshi-voice"
       ],
       "standards": [
         "Stay Main-only (0 extra bots) for daily chat, venting, and routine scheduling to minimize token usage.",
@@ -348,9 +351,21 @@
       "lead_bot": "shikaku",
       "load_mode": "on_demand_skill"
     },
+    "anti-slop": {
+      "mission": "1_belajar_jadi_guru",
+      "pillar": "governance_and_routing",
+      "lead_bot": "shizuka",
+      "load_mode": "core_always_light"
+    },
     "antigravity-webdev-cybersec": {
       "mission": "4_coding",
       "pillar": "governance_and_routing",
+      "lead_bot": "shikaku",
+      "load_mode": "on_demand_skill"
+    },
+    "ast-grep": {
+      "mission": "4_coding",
+      "pillar": "token_efficiency",
       "lead_bot": "shikaku",
       "load_mode": "on_demand_skill"
     },
@@ -370,6 +385,12 @@
       "mission": "2_tugas_skripsi_tesis_disertasi",
       "pillar": "continuous_learning",
       "lead_bot": "val",
+      "load_mode": "core_always_light"
+    },
+    "belajar-pemula": {
+      "mission": "1_belajar_jadi_guru",
+      "pillar": "token_efficiency",
+      "lead_bot": "shizuka",
       "load_mode": "core_always_light"
     },
     "brag": {
@@ -401,6 +422,12 @@
       "pillar": "governance_and_routing",
       "lead_bot": "shizuka",
       "load_mode": "on_demand_skill"
+    },
+    "cindy-grand-plan": {
+      "mission": "1_belajar_jadi_guru",
+      "pillar": "governance_and_routing",
+      "lead_bot": "shizuka",
+      "load_mode": "core_always_light"
     },
     "claude-bughunter": {
       "mission": "4_coding",
@@ -558,6 +585,12 @@
       "lead_bot": "yukino",
       "load_mode": "on_demand_skill"
     },
+    "knip": {
+      "mission": "4_coding",
+      "pillar": "token_efficiency",
+      "lead_bot": "shikaku",
+      "load_mode": "on_demand_skill"
+    },
     "langsmith-observability": {
       "mission": "4_coding",
       "pillar": "continuous_learning",
@@ -588,11 +621,29 @@
       "lead_bot": "shikaku",
       "load_mode": "lazy_context_source"
     },
+    "meme-studio-suite": {
+      "mission": "3_konten_kreasi",
+      "pillar": "token_efficiency",
+      "lead_bot": "kiki-chii",
+      "load_mode": "on_demand_skill"
+    },
+    "modern-web-guidance": {
+      "mission": "4_coding",
+      "pillar": "research_and_prediction",
+      "lead_bot": "shikaku",
+      "load_mode": "on_demand_skill"
+    },
     "motion-graphics-suite": {
       "mission": "3_konten_kreasi",
       "pillar": "research_and_prediction",
       "lead_bot": "kiki-chii",
       "load_mode": "on_demand_skill"
+    },
+    "msshi-voice": {
+      "mission": "5_teman_curhat_dan_daily_scheduling",
+      "pillar": "governance_and_routing",
+      "lead_bot": "yukino",
+      "load_mode": "opt_in_runtime"
     },
     "muza-skripsi-template": {
       "mission": "2_tugas_skripsi_tesis_disertasi",
@@ -616,6 +667,18 @@
       "mission": "2_tugas_skripsi_tesis_disertasi",
       "pillar": "research_and_prediction",
       "lead_bot": "val",
+      "load_mode": "on_demand_skill"
+    },
+    "open-code-review": {
+      "mission": "4_coding",
+      "pillar": "continuous_learning",
+      "lead_bot": "shikaku",
+      "load_mode": "on_demand_skill"
+    },
+    "openverse-sound-design": {
+      "mission": "3_konten_kreasi",
+      "pillar": "token_efficiency",
+      "lead_bot": "kiki-chii",
       "load_mode": "on_demand_skill"
     },
     "paper-context-resolver": {
@@ -690,6 +753,18 @@
       "lead_bot": "val",
       "load_mode": "on_demand_skill"
     },
+    "riset-mendalam-nusantara-global": {
+      "mission": "2_tugas_skripsi_tesis_disertasi",
+      "pillar": "research_and_prediction",
+      "lead_bot": "val",
+      "load_mode": "on_demand_skill"
+    },
+    "rust-anything": {
+      "mission": "4_coding",
+      "pillar": "token_efficiency",
+      "lead_bot": "shikaku",
+      "load_mode": "lazy_context_source"
+    },
     "scrapling": {
       "mission": "2_tugas_skripsi_tesis_disertasi",
       "pillar": "research_and_prediction",
@@ -744,77 +819,17 @@
       "lead_bot": "kiki-chii",
       "load_mode": "on_demand_skill"
     },
-    "wise-judgment-and-sovereign-orchestrator": {
-      "mission": "1_belajar_jadi_guru",
-      "pillar": "governance_and_routing",
-      "lead_bot": "shizuka",
-      "load_mode": "core_always_light"
-    },
-    "belajar-pemula": {
-      "mission": "1_belajar_jadi_guru",
-      "pillar": "token_efficiency",
-      "lead_bot": "shizuka",
-      "load_mode": "core_always_light"
-    },
-    "riset-mendalam-nusantara-global": {
-      "mission": "2_tugas_skripsi_tesis_disertasi",
-      "pillar": "research_and_prediction",
-      "lead_bot": "val",
-      "load_mode": "on_demand_skill"
-    },
-    "rust-anything": {
-      "mission": "4_coding",
-      "pillar": "token_efficiency",
-      "lead_bot": "shikaku",
-      "load_mode": "lazy_context_source"
-    },
-    "anti-slop": {
-      "mission": "1_belajar_jadi_guru",
-      "pillar": "governance_and_routing",
-      "lead_bot": "shizuka",
-      "load_mode": "core_always_light"
-    },
-    "modern-web-guidance": {
-      "mission": "4_coding",
-      "pillar": "research_and_prediction",
-      "lead_bot": "shikaku",
-      "load_mode": "on_demand_skill"
-    },
-    "open-code-review": {
-      "mission": "4_coding",
-      "pillar": "continuous_learning",
-      "lead_bot": "shikaku",
-      "load_mode": "on_demand_skill"
-    },
-    "ast-grep": {
-      "mission": "4_coding",
-      "pillar": "token_efficiency",
-      "lead_bot": "shikaku",
-      "load_mode": "on_demand_skill"
-    },
-    "knip": {
-      "mission": "4_coding",
-      "pillar": "token_efficiency",
-      "lead_bot": "shikaku",
-      "load_mode": "on_demand_skill"
-    },
-    "cindy-grand-plan": {
-      "mission": "1_belajar_jadi_guru",
-      "pillar": "governance_and_routing",
-      "lead_bot": "shizuka",
-      "load_mode": "core_always_light"
-    },
-    "meme-studio-suite": {
-      "mission": "3_konten_kreasi",
-      "pillar": "token_efficiency",
-      "lead_bot": "kiki-chii",
-      "load_mode": "on_demand_skill"
-    },
     "val-doi-research": {
       "mission": "2_tugas_skripsi_tesis_disertasi",
       "pillar": "research_and_prediction",
       "lead_bot": "val",
       "load_mode": "on_demand_skill"
+    },
+    "wise-judgment-and-sovereign-orchestrator": {
+      "mission": "1_belajar_jadi_guru",
+      "pillar": "governance_and_routing",
+      "lead_bot": "shizuka",
+      "load_mode": "core_always_light"
     }
   },
   "optional_skill_registry": {
@@ -1053,7 +1068,7 @@
       "privacy": "3_konten_kreasi",
       "education": "1_belajar_jadi_guru"
     },
-    "expected_upstream_count": 76,
+    "expected_upstream_count": 79,
     "governed_upstream_ids": [
       "higgsfield-skills",
       "remotion-skills",
@@ -1130,7 +1145,10 @@
       "makememe",
       "awesome-meme",
       "meme-lord",
-      "createa-meme-skill"
+      "createa-meme-skill",
+      "hermes-talk",
+      "openverse",
+      "learnharness"
     ]
   }
 }

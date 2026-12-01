@@ -1,5 +1,15 @@
 # Changelog MSSHI
 
+## v3.2.3 - 2026-12-01
+
+- Added **MSSHIVoice (`skills/msshi-voice/` + `scripts/msshi_voice.py` + upgraded `scripts/omnivoice_prosody_router.py`)** across all 5 bots in all presets (`muza-preset`, `academic-mahasiswa`, `academic-dosen`, `solo`, `core`):
+  - Fuses `TheSmokeDev/hermes-talk` (`6772e9b1`, MIT, opt-in via `msshi voice --install-talk`) cascade TTS mode with local `OmniVoice` persona prosody via an on-demand loopback-only `127.0.0.1:8791/v1/audio/speech` server (`<= 32 KiB` body cap, barge-in child-process cancellation, `auto_start: false`).
+  - Resolves `--role default` and custom Bot Forge profiles dynamically via `msshi-runtime/team-layout.json` (`default -> yukino` vs `keep-hermes -> neutral`) and `voice-role-map.json`; wires sentence-level `pause_ms` WAV silence stitching using pure Python stdlib `wave`.
+  - Adds `msshi voice --doctor --json` (4-part honest readiness: `1_microphone`, `2_stt`, `3_session_binding`, `4_tts_playback` + explicit license separation: MIT bridge/hermes-talk vs Apache-2.0 OmniVoice code vs `CC-BY-NC` pretrained weights) and offline `--preview-turn`.
+- Added **Openverse Sound Design (`skills/openverse-sound-design/` + `scripts/msshi_openverse_sound.py`)** for **Kiki-Chii** across `muza-preset`, `academic-mahasiswa`, `academic-dosen`, and `filmmaking` pack (`WordPress/openverse` @ `3d6ea8b1`, MIT): Rp0 / zero-mandatory-key audio search (SFX, foley, ambience, music via Freesound/Jamendo/Wikimedia), strict HTTPS/anti-SSRF allowlist, bounded downloads (`<= 4 MiB` JSON / `<= 25 MiB` audio), commercial filter & `CC-BY-NC`/`ND` warnings, plus mandatory `.attribution.json` sidecar + `CUE_SHEET_ATTRIBUTION.md`.
+- Upgraded **Beginner Learning System (`scripts/msshi_learn.py` + `skills/belajar-pemula/SKILL.md`)** with a clean-room MIT **Diagnostic Baseline Probe + Concept Dependency DAG + Active-Prediction Checkpoint Ledger** (`msshi learn dag "<topik>"`, `msshi learn checkpoint --dag <slug> --node <id> --prediction "..." [--mastered]`, `0` LLM calls, `0 MB` idle RAM) inspired by `amosblomqvist/learnharness` (`95bb9171`, `AGPL-3.0-only`, registered strictly as external opt-in companion and never vendored in the MIT repo).
+- Fixed **`hermes_plugins/msshi-interaction/__init__.py` (`_KEEP_LINE_RE`)** so Council dossier compaction preserves standalone `Lisensi:`, `Status akses:`, `CC-BY`, `CC0`, `green_oa`/`gold_oa`, `unpaywall`, and `Atribusi:` metadata lines under tight character budgets (`84` bundled skills = `54` core + `30` wrappers, `79` pinned upstreams, `0` orphans).
+
 ## v3.2.2 - 2026-11-28
 
 - Added **Bot Val 2-Layer Legal DOI & Academic Paper Search Engine (`skills/val-doi-research/` + CLI `msshi doi`)** across `muza-preset`, `academic-mahasiswa`, `academic-dosen`, `solo`, `thesis`, and `antigravity` (`82` bundled skills = `54` core + `28` wrappers, `76` pinned upstreams, `0` orphans, pure Python stdlib `<= 35 MB` RAM):

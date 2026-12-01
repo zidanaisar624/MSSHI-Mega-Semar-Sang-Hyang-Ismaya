@@ -28,8 +28,19 @@ Pengguna cukup menyebutkan apa yang ingin ia pelajari. Gunakan panduan ini saat 
 
 Untuk penjelasan dasar, bot yang diajak bicara dapat langsung mengajar. Aktifkan alat atau mintalah bantuan spesialis saat diperlukan. MSSHITrim memadatkan keluaran JSON alat yang memenuhi syarat secara lokal.
 
+## Grafik Prasyarat & Prediksi Aktif (Terinspirasi LearnHarness)
+
+Untuk topik multi-tahap (misalnya kalkulus, pemrograman, metodologi riset, atau sistem operasi), terapkan siklus 3 langkah:
+1. **Diagnostic Baseline Probe:** Tanyakan 1 pertanyaan awal sebelum menjelaskan agar materi tidak terlalu dasar atau terlalu lompat.
+2. **Concept Dependency DAG:** Pecah topik menjadi 5 simpul berprasyarat (`diagnostik` -> `intuisi` -> `contoh terpandu` -> `prediksi aktif` -> `transfer kasus baru`) memakai `msshi learn dag "<topik>"`.
+3. **Active Prediction Sebelum Jawaban:** Minta pengguna menebak atau menuliskan prediksinya lebih dulu, lalu catat kemajuan lewat `msshi learn checkpoint --dag <slug> --node <id> --prediction "..." --mastered`.
+
+Aplikasi desktop eksternal `LearnHarness` (`amosblomqvist/learnharness`, `AGPL-3.0-only`) bersifat **opt-in terpisah** (tidak pernah di-vendor di repositori MIT MSSHI) bila pengguna menginginkan antarmuka Electron/Next.js khusus.
+
 ## Jika memakai terminal
 
 - `msshi learn start "skripsi dari nol"` menampilkan tutor, langkah pertama, dan contoh pembuka chat tanpa memanggil model.
-- `msshi learn status` menunjukkan profil yang sudah mengaktifkan plugin belajar.
+- `msshi learn dag "python dasar" --goal "buat skrip analisis"` membuat grafik belajar prasyarat lokal (0 MB RAM saat diam, 0 panggilan model).
+- `msshi learn checkpoint --dag python-dasar --node n1_baseline_probe --prediction "..." --mastered` mencatat prediksi aktif dan membuka tahap berikutnya.
+- `msshi learn status` menunjukkan profil yang sudah mengaktifkan plugin belajar, daftar DAG lokal, dan status opt-in LearnHarness.
 - `msshi ossu roadmap` menampilkan jalur ilmu komputer. `msshi ossu open pemula` menampilkan rujukan untuk memulai.

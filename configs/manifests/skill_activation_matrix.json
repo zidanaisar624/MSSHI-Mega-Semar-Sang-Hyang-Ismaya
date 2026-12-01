@@ -232,6 +232,30 @@
       "auto_open_on_boot": false,
       "provider_model_mutation": false,
       "purpose": "Engine Riset DOI 2-Lapis (OpenAlex, Unpaywall, Crossref, S2, arXiv, PubMed, Europe PMC, IA Scholar + Elsevier BYOK opsional) & Searching Paper hemat RAM untuk Val."
+    },
+    "msshi-voice": {
+      "roles": [
+        "yukino",
+        "shizuka",
+        "val",
+        "kiki-chii",
+        "shikaku"
+      ],
+      "activation": "on_explicit_voice_request",
+      "auto_open_on_boot": false,
+      "provider_model_mutation": false,
+      "loopback_only_cascade": true,
+      "purpose": "Jembatan percakapan suara langsung MSSHIVoice (hermes-talk cascade + OmniVoice prosodi lokal) lintas 5 bot + default."
+    },
+    "openverse-sound-design": {
+      "roles": [
+        "kiki-chii"
+      ],
+      "activation": "on_sound_design_task",
+      "auto_open_on_boot": false,
+      "provider_model_mutation": false,
+      "mandatory_attribution_sidecar": true,
+      "purpose": "Pencarian audio berlisensi terbuka Rp0 (SFX, foley, ambien, musik) via Openverse API untuk Kiki-Chii."
     }
   },
   "contextual_integrations": {

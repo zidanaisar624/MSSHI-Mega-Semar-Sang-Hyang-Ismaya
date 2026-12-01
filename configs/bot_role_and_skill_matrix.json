@@ -41,7 +41,8 @@
         "sharewise",
         "belajar-pemula",
         "anti-slop",
-        "cindy-grand-plan"
+        "cindy-grand-plan",
+        "msshi-voice"
       ],
       "optional_skills": [
         "cli-anything",
@@ -105,7 +106,8 @@
         "sharewise",
         "belajar-pemula",
         "anti-slop",
-        "cindy-grand-plan"
+        "cindy-grand-plan",
+        "msshi-voice"
       ],
       "optional_skills": [
         "cli-anything",
@@ -185,7 +187,8 @@
         "riset-mendalam-nusantara-global",
         "anti-slop",
         "cindy-grand-plan",
-        "val-doi-research"
+        "val-doi-research",
+        "msshi-voice"
       ],
       "optional_skills": [
         "cli-anything",
@@ -252,7 +255,9 @@
         "belajar-pemula",
         "anti-slop",
         "cindy-grand-plan",
-        "meme-studio-suite"
+        "meme-studio-suite",
+        "msshi-voice",
+        "openverse-sound-design"
       ],
       "optional_skills": [
         "bang-motion",
@@ -360,7 +365,8 @@
         "open-code-review",
         "ast-grep",
         "knip",
-        "cindy-grand-plan"
+        "cindy-grand-plan",
+        "msshi-voice"
       ],
       "optional_skills": [
         "addy-agent-skills",
@@ -1353,6 +1359,19 @@
       "source": "https://github.com/ibelick/motion-primitives"
     },
     {
+      "slug": "msshi-voice",
+      "status": "bundled",
+      "path": "skills/msshi-voice/SKILL.md",
+      "purpose": "MSSHIVoice: percakapan suara langsung dengan Hermes (hermes-talk cascade + OmniVoice prosodi lokal) yang mempertahankan persona tiap bot, kode/tautan di chat, dan batas lisensi.",
+      "scope": "all",
+      "source": "https://github.com/TheSmokeDev/hermes-talk",
+      "kind": "integration-wrapper",
+      "integration_ids": [
+        "hermes-talk",
+        "hermes-omnivoice"
+      ]
+    },
+    {
       "slug": "muza-skripsi-template",
       "status": "bundled",
       "path": "skills/muza-skripsi-template/SKILL.md",
@@ -1390,6 +1409,18 @@
       "kind": "integration-wrapper",
       "integration_ids": [
         "open-code-review"
+      ]
+    },
+    {
+      "slug": "openverse-sound-design",
+      "status": "bundled",
+      "path": "skills/openverse-sound-design/SKILL.md",
+      "purpose": "Sound design berlisensi terbuka Rp0 untuk Kiki-Chii via Openverse API (SFX, foley, ambien, musik CC) lengkap dengan filter komersial & cue sheet atribusi wajib.",
+      "scope": "creative",
+      "source": "https://github.com/WordPress/openverse",
+      "kind": "integration-wrapper",
+      "integration_ids": [
+        "openverse"
       ]
     },
     {
@@ -1756,7 +1787,8 @@
       "sharewise",
       "belajar-pemula",
       "anti-slop",
-      "cindy-grand-plan"
+      "cindy-grand-plan",
+      "msshi-voice"
     ],
     "filmmaking": [
       "academic-plotting",
@@ -1768,7 +1800,8 @@
       "unslop",
       "brag",
       "rea-video",
-      "meme-studio-suite"
+      "meme-studio-suite",
+      "openverse-sound-design"
     ],
     "business": [
       "business-sage",
@@ -2043,7 +2076,8 @@
       "spacewise",
       "sharewise",
       "belajar-pemula",
-      "cindy-grand-plan"
+      "cindy-grand-plan",
+      "msshi-voice"
     ],
     "background_model_calls": false
   }

@@ -14,6 +14,7 @@ Zero LLM calls, zero auto-open on boot, zero provider/model/SOUL mutations.
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
 import importlib.util
 import json
 import os
@@ -44,6 +45,10 @@ LEARNLOOP_PROFILES = ("shizuka", "yukino")
 CODECOACH_REPO = "https://github.com/heyitstony97-max/codecoach.git"
 CODECOACH_PIN = "68cbfb6a78bc16f3fb60c4a8dac21e4882a8c20d"
 CODECOACH_PROFILES = ("shikaku", "shizuka")
+
+LEARNHARNESS_REPO = "https://github.com/amosblomqvist/learnharness"
+LEARNHARNESS_PIN = "95bb9171e68cb77dddf34f764cc10c7de0d01853"
+LEARNHARNESS_LICENSE = "AGPL-3.0-only"
 
 _CODING_KW = (
     "coding", "ngoding", "pemrograman", "programming", "python", "javascript", "typescript",
@@ -121,6 +126,8 @@ def learn_status(home: Path) -> dict[str, Any]:
     skill_profiles = [n for n, p in sorted(all_profiles.items()) if (p / "skills" / "belajar-pemula" / "SKILL.md").is_file()]
     ossu_st = ossu_mod.status_report(home)
     cc_plat = _codecoach_platform_check()
+    dag_dir = home / "msshi-private" / "learning-dag"
+    saved_dags = sorted(p.stem for p in dag_dir.glob("*.json")) if dag_dir.is_dir() else []
     return {
         "hermes_home": str(home),
         "network_calls": 0,
@@ -128,6 +135,21 @@ def learn_status(home: Path) -> dict[str, Any]:
         "belajar_pemula_skill_profiles": skill_profiles,
         "plugins": plugins_state,
         "codecoach_platform": cc_plat,
+        "learning_dags": {
+            "count": len(saved_dags),
+            "slugs": saved_dags,
+            "storage_dir": str(dag_dir),
+            "license": "MIT (clean-room MSSHI stdlib DAG & active-prediction ledger)",
+        },
+        "learnharness_external": {
+            "repository": LEARNHARNESS_REPO,
+            "commit": LEARNHARNESS_PIN,
+            "license": LEARNHARNESS_LICENSE,
+            "vendored_in_msshi_repo": False,
+            "auto_start": False,
+            "status": "external-opt-in-desktop-companion",
+            "note": "Aplikasi desktop LearnHarness (AGPL-3.0-only) tidak pernah di-vendor di repo MIT MSSHI; pasang sendiri terpisah jika menginginkan UI Electron/Next.js.",
+        },
         "ossu_university": {
             "cached": bool(ossu_st.get("source_cached")),
             "files": ossu_st.get("source_files", 0),
@@ -135,6 +157,179 @@ def learn_status(home: Path) -> dict[str, Any]:
             "portal_url": ossu_st.get("portal_url"),
         },
         "token_compaction_active": plugins_state["msshi-auto-trim"]["count"] > 0,
+    }
+
+
+def _slugify_topic(topic: str) -> str:
+    slug = re.sub(r"[^a-z0-9]+", "-", str(topic or "").strip().lower()).strip("-")
+    return slug[:64] or "topik-belajar"
+
+
+def create_learning_dag(
+    home: Path,
+    topic: str,
+    *,
+    goal: str = "",
+    baseline: str = "pemula",
+) -> dict[str, Any]:
+    """Create an inspectable clean-room MIT Concept Dependency DAG + Diagnostic Probe (0 LLM calls)."""
+    home = cs.checked(home)
+    clean_topic = str(topic or "").strip()
+    if not clean_topic:
+        raise ValueError("Masukkan topik untuk membangun grafik belajar (DAG).")
+    slug = _slugify_topic(clean_topic)
+    dag_dir = cs.checked(home / "msshi-private" / "learning-dag")
+    dag_dir.mkdir(parents=True, exist_ok=True)
+    dag_path = dag_dir / f"{slug}.json"
+    now = datetime.now(timezone.utc).isoformat()
+    nodes = [
+        {
+            "id": "n1_baseline_probe",
+            "title": f"Diagnostik Awal: {clean_topic}",
+            "stage": "diagnostic_probe",
+            "prereqs": [],
+            "prompt": f"Sebutkan apa yang sudah kamu ketahui atau tebak tentang '{clean_topic}' dalam 1-2 kalimat sebelum Sensei menjelaskan.",
+            "status": "unlocked",
+            "attempts": 0,
+        },
+        {
+            "id": "n2_core_intuition",
+            "title": f"Intuisi & Analogi Inti: {clean_topic}",
+            "stage": "intuition",
+            "prereqs": ["n1_baseline_probe"],
+            "prompt": "Hubungkan konsep inti dengan satu analogi sehari-hari dan jelaskan kembali dengan kata-katamu sendiri.",
+            "status": "locked",
+            "attempts": 0,
+        },
+        {
+            "id": "n3_worked_example",
+            "title": f"Contoh Nyata Terpandu: {clean_topic}",
+            "stage": "worked_example",
+            "prereqs": ["n2_core_intuition"],
+            "prompt": "Ikuti 1 contoh kecil langkah demi langkah lalu ubah 1 bagian untuk melihat perubahan hasilnya.",
+            "status": "locked",
+            "attempts": 0,
+        },
+        {
+            "id": "n4_active_prediction",
+            "title": f"Prediksi Aktif Sebelum Jawaban: {clean_topic}",
+            "stage": "active_prediction",
+            "prereqs": ["n3_worked_example"],
+            "prompt": "Tulis prediksi jawabanmu terlebih dahulu sebelum sistem/Sensei membuka pembahasannya.",
+            "status": "locked",
+            "attempts": 0,
+        },
+        {
+            "id": "n5_transfer_synthesis",
+            "title": f"Sintesis & Transfer Kasus Baru: {clean_topic}",
+            "stage": "transfer",
+            "prereqs": ["n4_active_prediction"],
+            "prompt": f"Terapkan '{clean_topic}' pada satu kasus baru sesuai tujuanmu ({goal or 'latihan mandiri'}).",
+            "status": "locked",
+            "attempts": 0,
+        },
+    ]
+    dag_doc = {
+        "schema_version": 1,
+        "license": "MIT",
+        "slug": slug,
+        "topic": clean_topic,
+        "goal": goal.strip() or f"Memahami dasar {clean_topic} secara bertahap",
+        "baseline": baseline.strip() or "pemula",
+        "lead_bot": route_beginner_topic(clean_topic, home)["lead_bot"],
+        "created_at_utc": now,
+        "updated_at_utc": now,
+        "nodes": nodes,
+    }
+    dag_path.write_text(json.dumps(dag_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return {
+        "created": True,
+        "dag_path": str(dag_path),
+        "slug": slug,
+        "topic": clean_topic,
+        "lead_bot": dag_doc["lead_bot"],
+        "node_count": len(nodes),
+        "next_unlocked_nodes": ["n1_baseline_probe"],
+        "model_calls": 0,
+    }
+
+
+def record_learning_checkpoint(
+    home: Path,
+    dag_slug: str,
+    node_id: str,
+    prediction: str,
+    *,
+    mastered: bool = False,
+) -> dict[str, Any]:
+    """Append an active-prediction checkpoint event and unlock dependent DAG nodes when mastered."""
+    home = cs.checked(home)
+    slug = _slugify_topic(dag_slug)
+    pred = str(prediction or "").strip()
+    if not pred:
+        raise ValueError("Prediksi aktif (--prediction) wajib diisi sebelum mencatat checkpoint.")
+    dag_dir = cs.checked(home / "msshi-private" / "learning-dag")
+    dag_path = dag_dir / f"{slug}.json"
+    if not dag_path.is_file():
+        raise FileNotFoundError(f"DAG belajar tidak ditemukan: {dag_path}. Buat dulu via `msshi learn dag \"<topik>\"`.")
+
+    dag_doc = json.loads(dag_path.read_text(encoding="utf-8-sig"))
+    nodes = dag_doc.get("nodes", [])
+    by_id = {n["id"]: n for n in nodes if isinstance(n, dict) and n.get("id")}
+    if node_id not in by_id:
+        raise ValueError(f"Node '{node_id}' tidak ada pada DAG '{slug}'. Pilihan: {', '.join(by_id)}")
+
+    target = by_id[node_id]
+    unmet = [p for p in target.get("prereqs", []) if by_id.get(p, {}).get("status") != "mastered"]
+    if unmet:
+        raise ValueError(f"Prasyarat belum tuntas untuk '{node_id}': {', '.join(unmet)}")
+
+    now = datetime.now(timezone.utc).isoformat()
+    target["attempts"] = int(target.get("attempts", 0)) + 1
+    target["last_prediction"] = pred
+    target["last_checkpoint_utc"] = now
+    if mastered:
+        target["status"] = "mastered"
+    elif target.get("status") == "locked":
+        target["status"] = "unlocked"
+
+    newly_unlocked: list[str] = []
+    for node in nodes:
+        if node.get("status") == "locked":
+            prereqs = node.get("prereqs", [])
+            if all(by_id.get(p, {}).get("status") == "mastered" for p in prereqs):
+                node["status"] = "unlocked"
+                newly_unlocked.append(node["id"])
+
+    dag_doc["updated_at_utc"] = now
+    dag_path.write_text(json.dumps(dag_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    ledger_path = dag_dir / f"{slug}.checkpoints.jsonl"
+    event = {
+        "timestamp_utc": now,
+        "dag_slug": slug,
+        "node_id": node_id,
+        "prediction": pred,
+        "mastered": bool(mastered),
+        "newly_unlocked": newly_unlocked,
+    }
+    with ledger_path.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(event, ensure_ascii=False) + "\n")
+
+    mastered_count = sum(1 for n in nodes if n.get("status") == "mastered")
+    unlocked_now = [n["id"] for n in nodes if n.get("status") == "unlocked"]
+    return {
+        "recorded": True,
+        "dag_slug": slug,
+        "node_id": node_id,
+        "status": target["status"],
+        "attempts": target["attempts"],
+        "mastered_count": mastered_count,
+        "total_nodes": len(nodes),
+        "newly_unlocked": newly_unlocked,
+        "next_unlocked_nodes": unlocked_now,
+        "ledger_path": str(ledger_path),
+        "model_calls": 0,
     }
 
 
@@ -386,6 +581,21 @@ def main(argv: list[str] | None = None) -> int:
     p_inst.add_argument("--home", type=Path, help="Folder Hermes home.")
     p_inst.add_argument("--json", action="store_true", help="Keluaran JSON.")
 
+    p_dag = sub.add_parser("dag", help="Buat Concept Dependency DAG + probe diagnostik awal lokal (MIT stdlib, 0 LLM).")
+    p_dag.add_argument("topic", nargs="+", help="Topik belajar untuk dibuatkan grafik prasyarat.")
+    p_dag.add_argument("--goal", default="", help="Tujuan akhir belajar.")
+    p_dag.add_argument("--baseline", default="pemula", help="Tingkat awal pembelajar.")
+    p_dag.add_argument("--home", type=Path, help="Folder Hermes home.")
+    p_dag.add_argument("--json", action="store_true", help="Keluaran JSON.")
+
+    p_chk = sub.add_parser("checkpoint", help="Catat prediksi aktif & kemajuan penguasaan node DAG belajar lokal.")
+    p_chk.add_argument("--dag", required=True, help="Slug DAG belajar.")
+    p_chk.add_argument("--node", required=True, help="ID node DAG (mis. n1_baseline_probe).")
+    p_chk.add_argument("--prediction", required=True, help="Prediksi jawaban pembelajar sebelum pembahasan dibuka.")
+    p_chk.add_argument("--mastered", action="store_true", help="Tandai node ini sudah dikuasai untuk membuka node berikutnya.")
+    p_chk.add_argument("--home", type=Path, help="Folder Hermes home.")
+    p_chk.add_argument("--json", action="store_true", help="Keluaran JSON.")
+
     args = parser.parse_args(argv)
     action = args.action or "status"
     try:
@@ -432,6 +642,35 @@ def main(argv: list[str] | None = None) -> int:
             if args.codecoach:
                 results["codecoach"] = install_codecoach(home, force_stage_on_windows=bool(args.force_stage_codecoach))
             print(json.dumps(results, ensure_ascii=False, indent=2))
+            return 0
+
+        if action == "dag":
+            data = create_learning_dag(home, " ".join(args.topic), goal=args.goal, baseline=args.baseline)
+            if args.json:
+                print(json.dumps(data, ensure_ascii=False, indent=2))
+            else:
+                print(f"DAG belajar dibuat: {data['slug']} ({data['node_count']} node, lead: {data['lead_bot']})")
+                print(f"File: {data['dag_path']}")
+                print(f"Node terbuka: {', '.join(data['next_unlocked_nodes'])}")
+            return 0
+
+        if action == "checkpoint":
+            data = record_learning_checkpoint(
+                home,
+                args.dag,
+                args.node,
+                args.prediction,
+                mastered=bool(args.mastered),
+            )
+            if args.json:
+                print(json.dumps(data, ensure_ascii=False, indent=2))
+            else:
+                print(
+                    f"Checkpoint tercatat: {data['dag_slug']} / {data['node_id']} -> {data['status']} "
+                    f"({data['mastered_count']}/{data['total_nodes']} dikuasai)"
+                )
+                if data["newly_unlocked"]:
+                    print(f"Node baru terbuka: {', '.join(data['newly_unlocked'])}")
             return 0
 
         parser.print_help()

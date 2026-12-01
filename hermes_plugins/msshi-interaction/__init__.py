@@ -26,7 +26,7 @@ TERMINAL_STATES=frozenset({'READY_EXECUTION','CANCELLED','FAILED','INTERRUPTED'}
 TASK_PREFIX='msshi_interaction_'
 _JOB=re.compile(r'^[a-f0-9]{32}$')
 _FENCE_RE=re.compile(r'(```[\s\S]*?```)',re.MULTILINE)
-_KEEP_LINE_RE=re.compile(r'(?:https?://|doi[:\s]|10\.\d{4,9}/|\bdoc#p\d+|`[^`]+`|\[[^\]]+\]|:\d+\b|\b(?:approv|budget|constraint|limit|risk|citation|source|must|never)\w*)',re.I)
+_KEEP_LINE_RE=re.compile(r'(?:https?://|doi[:\s]|10\.\d{4,9}/|\bdoc#p\d+|`[^`]+`|\[[^\]]+\]|:\d+\b|\b(?:approv|budget|constraint|limit|risk|citation|source|must|never|licens|lisensi|cc-by|cc0|unpaywall|paywall|attribut|atribusi)\w*|\b(?:open[\s_-]?access|green[\s_-]?oa|gold[\s_-]?oa|access[\s_-]?status|status\s+akses)\b)',re.I)
 _MUTEX=threading.RLock()
 _ACTIVE_JOB_LOCKS:set[str]=set()
 

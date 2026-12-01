@@ -31,7 +31,8 @@
           "sharewise",
           "belajar-pemula",
           "anti-slop",
-          "cindy-grand-plan"
+          "cindy-grand-plan",
+          "msshi-voice"
         ],
         "shizuka": [
           "cli-anything-universal-bridge",
@@ -52,7 +53,8 @@
           "sharewise",
           "belajar-pemula",
           "anti-slop",
-          "cindy-grand-plan"
+          "cindy-grand-plan",
+          "msshi-voice"
         ],
         "val": [
           "cli-anything-universal-bridge",
@@ -83,7 +85,8 @@
           "riset-mendalam-nusantara-global",
           "anti-slop",
           "cindy-grand-plan",
-          "val-doi-research"
+          "val-doi-research",
+          "msshi-voice"
         ],
         "kiki-chii": [
           "cli-anything-universal-bridge",
@@ -105,7 +108,9 @@
           "anti-slop",
           "cindy-grand-plan",
           "higgsfield-skills",
-          "meme-studio-suite"
+          "meme-studio-suite",
+          "msshi-voice",
+          "openverse-sound-design"
         ],
         "shikaku": [
           "cli-anything-universal-bridge",
@@ -133,7 +138,8 @@
           "open-code-review",
           "ast-grep",
           "knip",
-          "cindy-grand-plan"
+          "cindy-grand-plan",
+          "msshi-voice"
         ]
       },
       "display_names": {
@@ -257,7 +263,8 @@
           "sharewise",
           "belajar-pemula",
           "anti-slop",
-          "cindy-grand-plan"
+          "cindy-grand-plan",
+          "msshi-voice"
         ],
         "shizuka": [
           "cli-anything-universal-bridge",
@@ -279,7 +286,8 @@
           "sharewise",
           "belajar-pemula",
           "anti-slop",
-          "cindy-grand-plan"
+          "cindy-grand-plan",
+          "msshi-voice"
         ],
         "val": [
           "cli-anything-universal-bridge",
@@ -312,7 +320,8 @@
           "riset-mendalam-nusantara-global",
           "anti-slop",
           "cindy-grand-plan",
-          "val-doi-research"
+          "val-doi-research",
+          "msshi-voice"
         ],
         "kiki-chii": [
           "cli-anything-universal-bridge",
@@ -334,7 +343,9 @@
           "anti-slop",
           "cindy-grand-plan",
           "higgsfield-skills",
-          "meme-studio-suite"
+          "meme-studio-suite",
+          "msshi-voice",
+          "openverse-sound-design"
         ],
         "shikaku": [
           "cli-anything-universal-bridge",
@@ -362,7 +373,8 @@
           "open-code-review",
           "ast-grep",
           "knip",
-          "cindy-grand-plan"
+          "cindy-grand-plan",
+          "msshi-voice"
         ]
       },
       "display_names": {

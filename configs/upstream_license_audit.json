@@ -1,5 +1,5 @@
 {
-  "reviewed_at": "2026-11-27",
+  "reviewed_at": "2026-12-01",
   "entries": [
     {
       "id": "higgsfield-skills",
@@ -980,6 +980,48 @@
       "license_url": "https://raw.githubusercontent.com/RiskAverseTech/createa-meme-skill/a670040c5e78584d628178afc7d658ccb31e23c9/LICENSE",
       "license_sha256": "5e33fefd36144421ad273e05243f7ad1c1ee5bebdeffb652a8216dbeead190d3",
       "status": "pinned_license_read; MIT notice retained in skills/meme-studio-suite/LICENSE.upstream (paid services excluded)"
+    },
+    {
+      "id": "hermes-talk",
+      "source": "https://github.com/TheSmokeDev/hermes-talk",
+      "revision": "6772e9b102d60059aa703ba4b25effb7f73a6ddc",
+      "license": "MIT",
+      "copyright_lines": [
+        "Copyright (c) 2026 SmokeDev",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_url": "https://raw.githubusercontent.com/TheSmokeDev/hermes-talk/6772e9b102d60059aa703ba4b25effb7f73a6ddc/LICENSE",
+      "license_sha256": "ff4c72804ca0a821527c22ca0e129ed5559117fea32b6df16116a68384a598bc",
+      "status": "pinned_license_read; original MIT cascade bridge bundled in skills/msshi-voice with LICENSE.upstream"
+    },
+    {
+      "id": "openverse",
+      "source": "https://github.com/WordPress/openverse",
+      "revision": "3d6ea8b1f38e151416896556231b1cee727d8984",
+      "license": "MIT",
+      "copyright_lines": [
+        "Copyright (c) 2021 Openverse",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_url": "https://raw.githubusercontent.com/WordPress/openverse/3d6ea8b1f38e151416896556231b1cee727d8984/LICENSE",
+      "license_sha256": "3b795eeeacf5303d7061bedb5928aefecbf38fb5c11bdc6b2ff9181fb7e674b6",
+      "status": "pinned_license_read; original MIT stdlib client bundled in skills/openverse-sound-design with LICENSE.upstream"
+    },
+    {
+      "id": "learnharness",
+      "source": "https://github.com/amosblomqvist/learnharness",
+      "revision": "95bb9171e68cb77dddf34f764cc10c7de0d01853",
+      "license": "AGPL-3.0-only",
+      "copyright_lines": [
+        "GNU AFFERO GENERAL PUBLIC LICENSE",
+        "Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>",
+        "The GNU Affero General Public License is a free, copyleft license for"
+      ],
+      "license_url": "https://raw.githubusercontent.com/amosblomqvist/learnharness/95bb9171e68cb77dddf34f764cc10c7de0d01853/LICENSE",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+      "status": "pinned_license_read; external_opt_in_only_never_vendored_in_mit_repo"
     }
   ],
   "additional_runtime_terms": {

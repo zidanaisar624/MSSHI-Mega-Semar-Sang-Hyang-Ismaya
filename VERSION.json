@@ -2,10 +2,10 @@
   "suite_name": "MSSHI — Hermes Ultimate Optimizer & Sovereign Sage Suite",
   "technical_name": "Multi-Agent Sovereign Sage & Hermes Intelligence",
   "short_code": "MSSHI",
-  "version": "3.2.2",
-  "release_date": "2026-11-28",
-  "bundled_skills": 82,
-  "external_sources": 76,
+  "version": "3.2.3",
+  "release_date": "2026-12-01",
+  "bundled_skills": 84,
+  "external_sources": 79,
   "update_modes": [
     "check",
     "update",
@@ -44,7 +44,7 @@
   "release_status": "release",
   "license": "MIT",
   "core_skills": 54,
-  "integration_wrappers": 28,
+  "integration_wrappers": 30,
   "optional_skills": 6,
   "optional_integration_wrappers": 6,
   "public_defaults": {

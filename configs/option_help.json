@@ -29,6 +29,10 @@
       "id": "Hubungkan pengerjaan web dan evaluasi keamanan terotorisasi dengan Antigravity, Goose, dan alat lokal.",
       "en": "Coordinate web development and authorized security review with Antigravity and available local tools."
     },
+    "artcraft-anicraft": {
+      "id": "Animasi dan komposisi bergerak melalui CLI aplikasi lokal sesuai tiket tugas.",
+      "en": "Use the local anicraft CLI only for an explicit task ticket; do not open it on boot."
+    },
     "artcraft-cadcraft": {
       "id": "Gunakan adapter aplikasi yang tersedia untuk gambar teknis dan pengerjaan CAD.",
       "en": "Use an available app adapter for technical drawings and CAD work."
@@ -65,6 +69,10 @@
       "id": "Gunakan adapter aplikasi yang tersedia untuk mengolah, memotong, dan mengekspor foto.",
       "en": "Use an available app adapter to develop, crop and export photos."
     },
+    "artcraft-materialcraft": {
+      "id": "Penyusunan material melalui CLI lokal sesuai tiket tugas.",
+      "en": "Use the local materialcraft CLI only for an explicit task ticket; do not open it on boot."
+    },
     "artcraft-pdfcraft": {
       "id": "Gunakan adapter aplikasi yang tersedia untuk menyiapkan dokumen PDF.",
       "en": "Use an available app adapter to prepare PDF documents."
@@ -81,6 +89,10 @@
       "id": "Gunakan adapter aplikasi yang tersedia untuk rancangan suara dan mixing.",
       "en": "Use an available app adapter for sound design and mixing."
     },
+    "artcraft-texturecraft": {
+      "id": "Penyusunan tekstur melalui CLI lokal sesuai tiket tugas.",
+      "en": "Use the local texturecraft CLI only for an explicit task ticket; do not open it on boot."
+    },
     "artcraft-vectorcraft": {
       "id": "Gunakan adapter aplikasi yang tersedia untuk membuat dan menyunting aset vektor.",
       "en": "Use an available app adapter to create and edit vector assets."
@@ -88,6 +100,10 @@
     "artcraft-wordcraft": {
       "id": "Gunakan adapter aplikasi yang tersedia untuk menulis dokumen produksi.",
       "en": "Use an available app adapter to write production documents."
+    },
+    "ast-grep": {
+      "id": "Khusus Coder (Shikaku): pencarian struktural Tree-sitter AST, aturan lint YAML, dan refaktor codemod deterministik lintas berkas (ast-grep / sg).",
+      "en": "Coder-only (Shikaku): deterministic Tree-sitter AST structural search, YAML linting, and multi-file codemod refactoring (ast-grep / sg)."
     },
     "auto-curiousity-for-film-making": {
       "id": "Menguji kemampuan alat kreatif dan teknik produksi dalam eksperimen terpisah.",
@@ -101,6 +117,10 @@
       "id": "Memilih contoh instruksi dan praktik pengembangan yang dapat diadaptasi.",
       "en": "Find adaptable examples of agent instructions and development practices."
     },
+    "awesome-meme": {
+      "id": "Katalog 27+ template meme programmer & klasik lokal dengan perender Pillow + YAML.",
+      "en": "27+ local programmer & classic meme templates with Pillow + YAML text rendering."
+    },
     "backward-traceability": {
       "id": "Menautkan angka dan hasil laporan kembali ke data, skrip, atau perhitungan.",
       "en": "Trace reported numbers and findings back to data, scripts or calculations."
@@ -113,9 +133,17 @@
       "id": "Memandu komposisi grafis gerak dan animasi berbasis kode.",
       "en": "Plan motion graphic compositions and code-based animation."
     },
+    "belajar-pemula": {
+      "id": "Mode belajar ramah pemula total ('tinggal ngobrol' tanpa /command): cek level & energi, ajarkan 1 konsep per balasan, pilih otomatis LearnLoop, Chalk (papan tulis visual), CodeCoach/Shikaku, atau OSSU.",
+      "en": "Total-beginner friendly learning mode (natural chat without /commands): checks level & energy, teaches one concept per turn, and auto-routes to LearnLoop, Chalk, CodeCoach/Shikaku, or OSSU."
+    },
     "better-design": {
       "id": "Membantu tinjauan kualitas dan hierarki desain.",
       "en": "Review design quality, hierarchy and visual consistency."
+    },
+    "brag": {
+      "id": "Rancang video peluncuran produk yang dapat diedit dengan Hyperframes, dimulai dari konsep dan review manusia.",
+      "en": "Plan editable product-launch videos with Hyperframes, starting with concepts and human review."
     },
     "brainstorming-research-ideas": {
       "id": "Memakai kerangka ideasi terstruktur untuk menemukan pertanyaan layak.",
@@ -129,6 +157,10 @@
       "id": "Menelaah komponen visual berbasis kanvas untuk interaksi khusus.",
       "en": "Review canvas-based interface components for custom interactions."
     },
+    "career-ops": {
+      "id": "Bantu CV-lowongan, strategi karier, tracker dan wawancara; source, runtime dan CV pengguna terpisah.",
+      "en": "Career planning, CV/job fit, tracking and interviews; source, runtime and personal CV data are separate."
+    },
     "charlie-motion-graphics": {
       "id": "Menyusun pendekatan motion graphics dan urutan gerak dari storyboard.",
       "en": "Translate a storyboard into motion graphics and animation sequences."
@@ -136,6 +168,14 @@
     "chatgpt-hermes-portability-kit": {
       "id": "Memandu adaptasi metode dan profil ke platform lain menggunakan sumber yang sah.",
       "en": "Adapt workflows and agent profiles to other platforms using authorized source material."
+    },
+    "cindy-grand-plan": {
+      "id": "Tampilkan peta perencanaan besar interaktif lintas-bot dan skill khusus saat diminta proyek besar agar pengguna dapat mengoreksi rencana sendiri sebelum eksekusi berat.",
+      "en": "Display an interactive cross-bot and skill Grand Execution Blueprint on big-plan requests so the user can review and revise the plan before heavy execution."
+    },
+    "claude-bughunter": {
+      "id": "Audit kerentanan, triage, validasi bukti, dan pelaporan keamanan terotorisasi (83 skill, 15 command, 681 pola, 433 laporan terungkap bersitasi terverifikasi) untuk Coder pada aset/scope berizin.",
+      "en": "Authorized vulnerability assessment, triage validation, evidence hygiene and security reporting (83 skills, 15 commands, 681 patterns, 433 content-verified cited disclosures) for the Coder on owned or in-scope targets."
     },
     "cli-anything": {
       "id": "Memanggil CLI atau aplikasi melalui adapter yang dipilih untuk tugas aktif.",
@@ -152,6 +192,10 @@
     "cli-anything-universal-bridge": {
       "id": "Daftarkan, periksa, dan jalankan rute aplikasi, browser, serta alat agen yang tersedia saat dibutuhkan.",
       "en": "Register, check and run available application, browser and agent-tool routes on demand."
+    },
+    "createa-meme-skill": {
+      "id": "Panduan caption-craft ('find the turn', 2-6 kata/baris); MCP @createa/meme-mcp opsional hanya jika pengguna memiliki CAM_API_KEY sendiri.",
+      "en": "Caption-craft guide ('find the turn', 2-6 words/line); @createa/meme-mcp optional only if the user brings their own CAM_API_KEY."
     },
     "creative-thinking-for-research": {
       "id": "Mencoba reframing, analogi, dan kombinasi konsep untuk membuka pilihan.",
@@ -245,6 +289,14 @@
       "id": "Membuat peta struktur proyek untuk penelusuran konteks.",
       "en": "Build a structural map of a project for finding relevant context."
     },
+    "grim-prompter": {
+      "id": "Pemodelan ancaman berbasis bukti (36 arsitektur, 29 metode, STRIDE/PASTA/LINDDUN, dan analisis privasi GDPR/CCPA) untuk Coder secara read-only.",
+      "en": "Evidence-traced threat modeling (36 architectures, 29 methods, STRIDE/PASTA/LINDDUN, and GDPR/CCPA privacy reviews) for the Coder in read-only mode."
+    },
+    "harness2": {
+      "id": "Kelima bot dapat menyusun proposal dan demo evaluasi harness; tidak mempromosikan perubahan otomatis.",
+      "en": "All five bots can propose and demonstrate harness evaluation; changes are never promoted automatically."
+    },
     "hermes-jev-skills": {
       "id": "Memilih skill dari konteks dengan pengalihan model dinonaktifkan.",
       "en": "Choose skills from context while keeping model routing disabled."
@@ -301,13 +353,29 @@
       "id": "Mengembangkan dan menyaring gagasan penelitian dalam beberapa putaran.",
       "en": "Develop and filter research ideas through several review rounds."
     },
+    "imagination-studio": {
+      "id": "Opsional khusus Kiki-Chii/Content Creator: jembatan Slate & antrean render lokal Imagination Studio (gambar, klip video+suara, voice, musik, SFX) yang bekerja sama dengan Filmmaker saat dipilih.",
+      "en": "Optional Kiki-Chii/Content Creator bridge for Imagination Studio Slate planning and local render queues (pictures, clips with sound, voice, music, SFX) collaborating with Filmmaker when enabled."
+    },
+    "knip": {
+      "id": "Khusus Coder (Shikaku): audit deterministik berkas mati, ekspor/tipe tak terpakai, dan dependensi yatim pada proyek JS/TS & monorepo (webpro-nl/knip).",
+      "en": "Coder-only (Shikaku): deterministic detection of unused files, exports/types, and dependencies in JS/TS projects and monorepos (webpro-nl/knip)."
+    },
     "langsmith-observability": {
       "id": "Memandu observabilitas dan evaluasi LangSmith pada lingkungan yang disetujui.",
       "en": "Plan LangSmith tracing and evaluations in an approved environment."
     },
+    "lemo-opuscar": {
+      "id": "Opsional khusus Kiki-Chii di MSSHI Core v3.2.0 (default OFF): katalog 15 kategori & 99 gaya film pendek berbasis kode (Lemo-Opuscar) dengan cache teks terpin on-demand.",
+      "en": "Optional Kiki-Chii integration in MSSHI Core v3.2.0 (default OFF): catalog of 15 categories and 99 code-driven short-film styles (Lemo-Opuscar) via pinned text-only cache."
+    },
     "literature-review": {
       "id": "Membangun tinjauan pustaka dengan beberapa perspektif dan jejak sumber.",
       "en": "Build a literature review using multiple perspectives and source traceability."
+    },
+    "makememe": {
+      "id": "Generator URL & PNG meme klasik 100% gratis tanpa API key via api.memegen.link.",
+      "en": "100% free zero-API-key classic meme URL & PNG generator via api.memegen.link."
     },
     "match-my-writing-style": {
       "id": "Menerapkan Voice Card yang disediakan pengguna sesuai audiens dan jenis tulisan.",
@@ -317,9 +385,33 @@
       "id": "Memeriksa langkah penalaran matematika dan syarat berlakunya.",
       "en": "Check mathematical reasoning steps and the conditions under which they hold."
     },
+    "mattpocock-engineering": {
+      "id": "Pilih disiplin TDD, debugging dan domain model; orkestrator/spec publish hanya saat diminta.",
+      "en": "Select TDD, debugging and domain-modeling disciplines; invoke orchestrators/spec publishing explicitly."
+    },
+    "mcp-for-blender": {
+      "id": "Opsional khusus Kiki-Chii (default OFF): MCP for Blender dua arah untuk modeling 3D, material, kamera previz, dan ekspor .glb/.gltf on-demand.",
+      "en": "Optional Kiki-Chii integration (default OFF): two-way MCP for Blender supporting 3D modeling, materials, camera previz, and on-demand .glb/.gltf export."
+    },
+    "meme-lord": {
+      "id": "Konsep viral, ironic contrast, Two-Step Impact overlay, dan evaluasi A/B lokal 6 dimensi (tanpa Visa CLI, Exa berbayar, atau fal.ai).",
+      "en": "Viral meme concepts, ironic contrast, Two-Step Impact overlay, and local 6-dimension A/B rating (excluding Visa CLI, paid Exa, and fal.ai)."
+    },
+    "meme-studio-suite": {
+      "id": "Khusus Kiki-Chii (Rp0, tanpa API key wajib): studio meme terpadu yang menyatukan makememe (memegen.link), awesome-meme (27+ template programmer Pillow/YAML), meme-lord (pola viral + A/B 6 dimensi lokal tanpa Visa/Exa/fal.ai), dan createa-meme-skill (caption-craft).",
+      "en": "Kiki-Chii Rp0 Meme Studio Suite unifying makememe (zero-key memegen.link), awesome-meme (27+ local Pillow/YAML programmer templates), meme-lord (viral patterns + local 6-dimension A/B rating without Visa/Exa/fal.ai), and createa-meme-skill (caption-craft)."
+    },
+    "meshy-3d-generation": {
+      "id": "Opsional khusus Kiki-Chii: generasi model 3D dari teks/gambar (GLB/FBX/OBJ/USDZ) dan 3D printing lewat Meshy CLI dengan sign-in device code.",
+      "en": "Optional for Kiki-Chii: generate 3D assets from text or images (GLB/FBX/OBJ/USDZ) and prepare 3D prints via Meshy CLI with device-code sign-in."
+    },
     "mindrally-skills": {
       "id": "Menemukan panduan implementasi relevan di katalog eksternal.",
       "en": "Find relevant implementation guidance in an external skill catalog."
+    },
+    "modern-web-guidance": {
+      "id": "Khusus Coder (Shikaku): panduan fitur web modern Baseline (Chrome/Edge/Firefox/MDN), elemen native HTML/CSS/JS, aksesibilitas, dan Core Web Vitals.",
+      "en": "Coder-only (Shikaku): Baseline modern web platform guidance (Chrome/Edge/Firefox/MDN), native HTML/CSS/JS features, accessibility, and Core Web Vitals."
     },
     "motion-graphics-suite": {
       "id": "Pilih dan hubungkan empat rujukan motion graphics untuk komposisi yang tetap dapat diedit.",
@@ -328,6 +420,10 @@
     "motion-primitives": {
       "id": "Merancang gerak antarmuka memakai komponen animasi.",
       "en": "Design interface motion with reusable animation components."
+    },
+    "msshi-voice": {
+      "id": "Percakapan suara langsung dengan Hermes (hermes-talk cascade + OmniVoice lokal) yang mempertahankan persona tiap bot tanpa mengubah provider/model.",
+      "en": "Direct voice conversation with Hermes (hermes-talk cascade + local OmniVoice) preserving each bot's persona without mutating providers or models."
     },
     "muza-skripsi-template": {
       "id": "Rakit template Word (.docx) skripsi/tesis sesuai pedoman kampus, logo resmi, pejabat, serta injeksi DOI/sitasi otomatis (APA 7th, IEEE, Harvard, Vancouver) tanpa placeholder.",
@@ -344,6 +440,14 @@
     "novelty-assessment": {
       "id": "Menguji klaim kebaruan terhadap studi terdekat dan batas pencarian.",
       "en": "Test novelty claims against the closest studies and search limits."
+    },
+    "open-code-review": {
+      "id": "Khusus Coder (Shikaku): review kode hibrida deterministik + verifikasi baris-per-baris (Alibaba OpenCodeReview / CLI ocr) untuk git diff, commit, dan PR.",
+      "en": "Coder-only (Shikaku): hybrid deterministic + line-level verified code review (Alibaba OpenCodeReview / ocr CLI) for git diffs, commits, and PRs."
+    },
+    "openverse-sound-design": {
+      "id": "Pencarian SFX, foley, ambien, dan musik berlisensi terbuka Rp0 lewat Openverse API dengan filter komersial dan cue sheet atribusi wajib untuk Kiki-Chii.",
+      "en": "Zero-cost open-licensed SFX, foley, ambience, and music search via Openverse API with commercial filtering and mandatory CC attribution cue sheets for Kiki-Chii."
     },
     "paper-context-resolver": {
       "id": "Mengikat klaim reproduksi pada bagian, gambar, tabel, atau lampiran makalah.",
@@ -389,9 +493,17 @@
       "id": "Memadatkan bahan pertemuan menjadi pokok bahasan dan kartu pengingat.",
       "en": "Condense meeting material into key points and a quick reminder card."
     },
+    "raea": {
+      "id": "Opsional khusus Kiki-Chii (default OFF): RAEA Render Anything Engine (React/TS + Bevy GPU) untuk render langsung berbasis kode atau finishing hibrida .glb/.gltf dari mcp-for-blender.",
+      "en": "Optional Kiki-Chii integration (default OFF): RAEA Render Anything Engine (React/TS + Bevy GPU) for direct code-to-GPU renders or hybrid finishing of .glb/.gltf assets from mcp-for-blender."
+    },
     "rea": {
       "id": "Analisis statis JavaScript atau arsip milik pengguna lewat CLI lokal; format native memerlukan engine terpisah.",
       "en": "Optionally analyze owned JavaScript or archives through a local static-analysis CLI; native formats need separate engines."
+    },
+    "rea-video": {
+      "id": "Kiki membedah referensi video ke VIDEO.md; VLM, audio-model dan remake adalah pilihan terpisah.",
+      "en": "Kiki breaks down reference video into VIDEO.md; VLM, audio models and remakes are separate opt-ins."
     },
     "rebuttal-writing": {
       "id": "Menyusun jawaban poin demi poin untuk masukan pembimbing atau reviewer.",
@@ -413,9 +525,29 @@
       "id": "Memeriksa artefak insiden secara forensik dalam mandat yang jelas.",
       "en": "Inspect incident artifacts within an explicit forensic mandate."
     },
+    "riset-mendalam-nusantara-global": {
+      "id": "Khusus Val: pipeline riset mendalam 10 tahap (Quick/Standard/Deep, adequacy gate, devil's advocate, audit klaim & sitasi) dengan metodologi akademik Indonesia (Bab I-V, SINTA 1-6, Garuda, RAMA, EYD V) & global (Scopus/WoS, PRISMA 2020).",
+      "en": "Val-only: 10-stage adaptive deep-research pipeline (Quick/Standard/Deep, adequacy gate, devil's advocate, claim & citation audit) with original Indonesian (Bab I-V, SINTA 1-6, Garuda, RAMA, EYD V) and global (Scopus/WoS, PRISMA 2020) methodology."
+    },
+    "rust-anything": {
+      "id": "Khusus Coder (Shikaku): migrasi & porting bertahap kode TS/JS/Python/C/Go/Ruby/Java ke Rust dengan rekaman ground-truth, diff, benchmark, shadow, dan gate kelulusan (CLI/MCP rust-anything terpisah).",
+      "en": "Coder-only (Shikaku): incremental verified porting of TS/JS/Python/C/Go/Ruby/Java code or whole apps to Rust via behavioral recording, diff, bench, shadow, and gate (separate rust-anything CLI/MCP)."
+    },
+    "scrapling": {
+      "id": "Ekstraksi CSS/XPath dari HTML lokal dalam runtime parser terisolasi.",
+      "en": "Extract CSS/XPath data from saved local HTML in an isolated parser runtime."
+    },
+    "sharewise": {
+      "id": "Pemeriksaan privasi foto & video lokal sebelum dibagikan (laporan ya/tidak saja, tanpa membocorkan GPS/waktu/perangkat) plus salinan bersih terverifikasi.",
+      "en": "Local privacy check before sharing photos/videos (yes/no counts only, never leaking GPS/time/device) plus verified clean redacted copies."
+    },
     "slide-generation": {
       "id": "Menyusun presentasi dari argumen, hasil, dan visual yang dapat diverifikasi.",
       "en": "Build a presentation from checkable arguments, results and visuals."
+    },
+    "spacewise": {
+      "id": "Pembersihan ruang penyimpanan lokal aman (duplikat, installer sisa, foto mirip/buram, laporan file besar) dengan pratinjau lokal dan persetujuan eksplisit.",
+      "en": "Safe local storage cleanup (duplicates, leftover installers, similar/blurry photos, large-file report) with local preview and explicit approval."
     },
     "strix": {
       "id": "Menguji keamanan target yang lingkup dan izin aksesnya telah disetujui.",
@@ -437,6 +569,10 @@
       "id": "Membangun tabel akademik dari hasil terverifikasi beserta satuan dan catatan.",
       "en": "Build academic tables from verified results, units and notes."
     },
+    "timesfm-forecasting": {
+      "id": "Prediksi deret waktu numerik secara lokal memakai TimesFM 2.5 setelah setup runtime dan bobot terpisah.",
+      "en": "Forecast numeric time series locally with TimesFM 2.5 after separate runtime and weight setup."
+    },
     "token-monitor": {
       "id": "Sumber status kuota tambahan untuk kebijakan anggaran.",
       "en": "Read additional quota status for budget decisions when a compatible source is available."
@@ -457,145 +593,17 @@
       "id": "Rutekan ekstraksi dokumen dan gambar berhalaman ke OCR yang tersedia dengan penunjuk bukti.",
       "en": "Route document and image extraction to available OCR with page-linked evidence."
     },
-    "wise-judgment-and-sovereign-orchestrator": {
-      "id": "Mengatur pilihan alur, anggaran, persetujuan, delegasi, dan sintesis hasil Val.",
-      "en": "Coordinate workflow choices, budgets, approvals, delegation and synthesis of Val's findings."
-    },
-    "timesfm-forecasting": {
-      "id": "Prediksi deret waktu numerik secara lokal memakai TimesFM 2.5 setelah setup runtime dan bobot terpisah.",
-      "en": "Forecast numeric time series locally with TimesFM 2.5 after separate runtime and weight setup."
-    },
     "unslop": {
       "id": "Tinjau dan perbaiki desain antarmuka; skill ini mengubah UI, bukan gaya prosa bot.",
       "en": "Review and improve interface design; it changes UI, not the bot's prose style."
     },
-    "brag": {
-      "id": "Rancang video peluncuran produk yang dapat diedit dengan Hyperframes, dimulai dari konsep dan review manusia.",
-      "en": "Plan editable product-launch videos with Hyperframes, starting with concepts and human review."
-    },
-    "scrapling": {
-      "id": "Ekstraksi CSS/XPath dari HTML lokal dalam runtime parser terisolasi.",
-      "en": "Extract CSS/XPath data from saved local HTML in an isolated parser runtime."
-    },
-    "harness2": {
-      "id": "Kelima bot dapat menyusun proposal dan demo evaluasi harness; tidak mempromosikan perubahan otomatis.",
-      "en": "All five bots can propose and demonstrate harness evaluation; changes are never promoted automatically."
-    },
-    "career-ops": {
-      "id": "Bantu CV-lowongan, strategi karier, tracker dan wawancara; source, runtime dan CV pengguna terpisah.",
-      "en": "Career planning, CV/job fit, tracking and interviews; source, runtime and personal CV data are separate."
-    },
-    "mattpocock-engineering": {
-      "id": "Pilih disiplin TDD, debugging dan domain model; orkestrator/spec publish hanya saat diminta.",
-      "en": "Select TDD, debugging and domain-modeling disciplines; invoke orchestrators/spec publishing explicitly."
-    },
-    "rea-video": {
-      "id": "Kiki membedah referensi video ke VIDEO.md; VLM, audio-model dan remake adalah pilihan terpisah.",
-      "en": "Kiki breaks down reference video into VIDEO.md; VLM, audio models and remakes are separate opt-ins."
-    },
-    "artcraft-anicraft": {
-      "id": "Animasi dan komposisi bergerak melalui CLI aplikasi lokal sesuai tiket tugas.",
-      "en": "Use the local anicraft CLI only for an explicit task ticket; do not open it on boot."
-    },
-    "artcraft-materialcraft": {
-      "id": "Penyusunan material melalui CLI lokal sesuai tiket tugas.",
-      "en": "Use the local materialcraft CLI only for an explicit task ticket; do not open it on boot."
-    },
-    "artcraft-texturecraft": {
-      "id": "Penyusunan tekstur melalui CLI lokal sesuai tiket tugas.",
-      "en": "Use the local texturecraft CLI only for an explicit task ticket; do not open it on boot."
-    },
-    "grim-prompter": {
-      "id": "Pemodelan ancaman berbasis bukti (36 arsitektur, 29 metode, STRIDE/PASTA/LINDDUN, dan analisis privasi GDPR/CCPA) untuk Coder secara read-only.",
-      "en": "Evidence-traced threat modeling (36 architectures, 29 methods, STRIDE/PASTA/LINDDUN, and GDPR/CCPA privacy reviews) for the Coder in read-only mode."
-    },
-    "claude-bughunter": {
-      "id": "Audit kerentanan, triage, validasi bukti, dan pelaporan keamanan terotorisasi (83 skill, 15 command, 681 pola, 433 laporan terungkap bersitasi terverifikasi) untuk Coder pada aset/scope berizin.",
-      "en": "Authorized vulnerability assessment, triage validation, evidence hygiene and security reporting (83 skills, 15 commands, 681 patterns, 433 content-verified cited disclosures) for the Coder on owned or in-scope targets."
-    },
-    "imagination-studio": {
-      "id": "Opsional khusus Kiki-Chii/Content Creator: jembatan Slate & antrean render lokal Imagination Studio (gambar, klip video+suara, voice, musik, SFX) yang bekerja sama dengan Filmmaker saat dipilih.",
-      "en": "Optional Kiki-Chii/Content Creator bridge for Imagination Studio Slate planning and local render queues (pictures, clips with sound, voice, music, SFX) collaborating with Filmmaker when enabled."
-    },
-    "spacewise": {
-      "id": "Pembersihan ruang penyimpanan lokal aman (duplikat, installer sisa, foto mirip/buram, laporan file besar) dengan pratinjau lokal dan persetujuan eksplisit.",
-      "en": "Safe local storage cleanup (duplicates, leftover installers, similar/blurry photos, large-file report) with local preview and explicit approval."
-    },
-    "sharewise": {
-      "id": "Pemeriksaan privasi foto & video lokal sebelum dibagikan (laporan ya/tidak saja, tanpa membocorkan GPS/waktu/perangkat) plus salinan bersih terverifikasi.",
-      "en": "Local privacy check before sharing photos/videos (yes/no counts only, never leaking GPS/time/device) plus verified clean redacted copies."
-    },
-    "belajar-pemula": {
-      "id": "Mode belajar ramah pemula total ('tinggal ngobrol' tanpa /command): cek level & energi, ajarkan 1 konsep per balasan, pilih otomatis LearnLoop, Chalk (papan tulis visual), CodeCoach/Shikaku, atau OSSU.",
-      "en": "Total-beginner friendly learning mode (natural chat without /commands): checks level & energy, teaches one concept per turn, and auto-routes to LearnLoop, Chalk, CodeCoach/Shikaku, or OSSU."
-    },
-    "riset-mendalam-nusantara-global": {
-      "id": "Khusus Val: pipeline riset mendalam 10 tahap (Quick/Standard/Deep, adequacy gate, devil's advocate, audit klaim & sitasi) dengan metodologi akademik Indonesia (Bab I-V, SINTA 1-6, Garuda, RAMA, EYD V) & global (Scopus/WoS, PRISMA 2020).",
-      "en": "Val-only: 10-stage adaptive deep-research pipeline (Quick/Standard/Deep, adequacy gate, devil's advocate, claim & citation audit) with original Indonesian (Bab I-V, SINTA 1-6, Garuda, RAMA, EYD V) and global (Scopus/WoS, PRISMA 2020) methodology."
-    },
-    "rust-anything": {
-      "id": "Khusus Coder (Shikaku): migrasi & porting bertahap kode TS/JS/Python/C/Go/Ruby/Java ke Rust dengan rekaman ground-truth, diff, benchmark, shadow, dan gate kelulusan (CLI/MCP rust-anything terpisah).",
-      "en": "Coder-only (Shikaku): incremental verified porting of TS/JS/Python/C/Go/Ruby/Java code or whole apps to Rust via behavioral recording, diff, bench, shadow, and gate (separate rust-anything CLI/MCP)."
-    },
-    "lemo-opuscar": {
-      "id": "Opsional khusus Kiki-Chii di MSSHI Core v3.2.0 (default OFF): katalog 15 kategori & 99 gaya film pendek berbasis kode (Lemo-Opuscar) dengan cache teks terpin on-demand.",
-      "en": "Optional Kiki-Chii integration in MSSHI Core v3.2.0 (default OFF): catalog of 15 categories and 99 code-driven short-film styles (Lemo-Opuscar) via pinned text-only cache."
-    },
-    "modern-web-guidance": {
-      "id": "Khusus Coder (Shikaku): panduan fitur web modern Baseline (Chrome/Edge/Firefox/MDN), elemen native HTML/CSS/JS, aksesibilitas, dan Core Web Vitals.",
-      "en": "Coder-only (Shikaku): Baseline modern web platform guidance (Chrome/Edge/Firefox/MDN), native HTML/CSS/JS features, accessibility, and Core Web Vitals."
-    },
-    "open-code-review": {
-      "id": "Khusus Coder (Shikaku): review kode hibrida deterministik + verifikasi baris-per-baris (Alibaba OpenCodeReview / CLI ocr) untuk git diff, commit, dan PR.",
-      "en": "Coder-only (Shikaku): hybrid deterministic + line-level verified code review (Alibaba OpenCodeReview / ocr CLI) for git diffs, commits, and PRs."
-    },
-    "ast-grep": {
-      "id": "Khusus Coder (Shikaku): pencarian struktural Tree-sitter AST, aturan lint YAML, dan refaktor codemod deterministik lintas berkas (ast-grep / sg).",
-      "en": "Coder-only (Shikaku): deterministic Tree-sitter AST structural search, YAML linting, and multi-file codemod refactoring (ast-grep / sg)."
-    },
-    "knip": {
-      "id": "Khusus Coder (Shikaku): audit deterministik berkas mati, ekspor/tipe tak terpakai, dan dependensi yatim pada proyek JS/TS & monorepo (webpro-nl/knip).",
-      "en": "Coder-only (Shikaku): deterministic detection of unused files, exports/types, and dependencies in JS/TS projects and monorepos (webpro-nl/knip)."
-    },
-    "mcp-for-blender": {
-      "id": "Opsional khusus Kiki-Chii (default OFF): MCP for Blender dua arah untuk modeling 3D, material, kamera previz, dan ekspor .glb/.gltf on-demand.",
-      "en": "Optional Kiki-Chii integration (default OFF): two-way MCP for Blender supporting 3D modeling, materials, camera previz, and on-demand .glb/.gltf export."
-    },
-    "raea": {
-      "id": "Opsional khusus Kiki-Chii (default OFF): RAEA Render Anything Engine (React/TS + Bevy GPU) untuk render langsung berbasis kode atau finishing hibrida .glb/.gltf dari mcp-for-blender.",
-      "en": "Optional Kiki-Chii integration (default OFF): RAEA Render Anything Engine (React/TS + Bevy GPU) for direct code-to-GPU renders or hybrid finishing of .glb/.gltf assets from mcp-for-blender."
-    },
-    "cindy-grand-plan": {
-      "id": "Tampilkan peta perencanaan besar interaktif lintas-bot dan skill khusus saat diminta proyek besar agar pengguna dapat mengoreksi rencana sendiri sebelum eksekusi berat.",
-      "en": "Display an interactive cross-bot and skill Grand Execution Blueprint on big-plan requests so the user can review and revise the plan before heavy execution."
-    },
-    "meshy-3d-generation": {
-      "id": "Opsional khusus Kiki-Chii: generasi model 3D dari teks/gambar (GLB/FBX/OBJ/USDZ) dan 3D printing lewat Meshy CLI dengan sign-in device code.",
-      "en": "Optional for Kiki-Chii: generate 3D assets from text or images (GLB/FBX/OBJ/USDZ) and prepare 3D prints via Meshy CLI with device-code sign-in."
-    },
-    "meme-studio-suite": {
-      "id": "Khusus Kiki-Chii (Rp0, tanpa API key wajib): studio meme terpadu yang menyatukan makememe (memegen.link), awesome-meme (27+ template programmer Pillow/YAML), meme-lord (pola viral + A/B 6 dimensi lokal tanpa Visa/Exa/fal.ai), dan createa-meme-skill (caption-craft).",
-      "en": "Kiki-Chii Rp0 Meme Studio Suite unifying makememe (zero-key memegen.link), awesome-meme (27+ local Pillow/YAML programmer templates), meme-lord (viral patterns + local 6-dimension A/B rating without Visa/Exa/fal.ai), and createa-meme-skill (caption-craft)."
-    },
-    "makememe": {
-      "id": "Generator URL & PNG meme klasik 100% gratis tanpa API key via api.memegen.link.",
-      "en": "100% free zero-API-key classic meme URL & PNG generator via api.memegen.link."
-    },
-    "awesome-meme": {
-      "id": "Katalog 27+ template meme programmer & klasik lokal dengan perender Pillow + YAML.",
-      "en": "27+ local programmer & classic meme templates with Pillow + YAML text rendering."
-    },
-    "meme-lord": {
-      "id": "Konsep viral, ironic contrast, Two-Step Impact overlay, dan evaluasi A/B lokal 6 dimensi (tanpa Visa CLI, Exa berbayar, atau fal.ai).",
-      "en": "Viral meme concepts, ironic contrast, Two-Step Impact overlay, and local 6-dimension A/B rating (excluding Visa CLI, paid Exa, and fal.ai)."
-    },
-    "createa-meme-skill": {
-      "id": "Panduan caption-craft ('find the turn', 2-6 kata/baris); MCP @createa/meme-mcp opsional hanya jika pengguna memiliki CAM_API_KEY sendiri.",
-      "en": "Caption-craft guide ('find the turn', 2-6 words/line); @createa/meme-mcp optional only if the user brings their own CAM_API_KEY."
-    },
     "val-doi-research": {
       "id": "Engine Riset Akademik 2-Lapis berbasis DOI & Searching Paper untuk Val (Lapisan 1 gratis 7 API + Green-OA Preprint + Lapisan 2 Elsevier BYOK opsional) yang terhubung ke muza-skripsi-template.",
       "en": "Val's 2-Layer Legal DOI & Academic Paper Search Engine (Layer 1 free 7 APIs + Green-OA Preprint Resolver + optional Layer 2 Elsevier BYOK) wired into muza-skripsi-template."
+    },
+    "wise-judgment-and-sovereign-orchestrator": {
+      "id": "Mengatur pilihan alur, anggaran, persetujuan, delegasi, dan sintesis hasil Val.",
+      "en": "Coordinate workflow choices, budgets, approvals, delegation and synthesis of Val's findings."
     }
   },
   "packs": {

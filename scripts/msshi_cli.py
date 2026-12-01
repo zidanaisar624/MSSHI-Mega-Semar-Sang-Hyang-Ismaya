@@ -1350,7 +1350,7 @@ def main(argv=None):
     for verb in ("dream", "voice", "kat", "coder"):
         command = subparsers.add_parser(verb, add_help=False, help={
             'dream': 'Proposal pelajaran lokal untuk ditinjau, bukan promosi memori otomatis.',
-            'voice': 'Status/setup OmniVoice lokal untuk audio yang diminta.',
+            'voice': 'MSSHIVoice: jembatan suara langsung Hermes (hermes-talk cascade + OmniVoice persona lokal).',
             'kat': 'Wizard opsional KAT untuk Coder; masukkan endpoint dan key secara privat.',
             'coder': 'Status, preset, dan setup endpoint KAT opsional khusus Shikaku.',
         }[verb])
@@ -1426,14 +1426,14 @@ def main(argv=None):
                        "compact": "caveman_context_filter.py", "browser": "msshi_browser_preferences.py", "trim": "msshi_llmtrim.py", "interaction": "msshi_interaction.py",
                        "managed": "msshi_managed.py", "optional": "msshi_optional.py", "services": "msshi_service_connections.py", "timesfm": "msshi_timesfm.py",
                        "brag": "../skills/brag/scripts/msshi_brag.py", "scrapling": "msshi_scrapling.py", "harness2": "msshi_harness2.py",
-                       "dream": "msshi_integrations.py", "voice": "msshi_integrations.py", "kat": "msshi_integrations.py", "coder": "msshi_coder_helpers.py"}
+                       "dream": "msshi_integrations.py", "voice": "msshi_voice.py", "kat": "msshi_integrations.py", "coder": "msshi_coder_helpers.py"}
         if args.command == "services":
             print(json.dumps({"status": "manual_user_setup", "changed": False,
                 "message": "Automatic external-service setup has been retired. Connect the service yourself in Hermes when needed.",
                 "credentials_read_or_written": False, "network_requests": 0}, indent=2))
             return 0
         if args.command in entrypoints:
-            prefix = [args.command] if args.command in {"dream", "voice", "kat"} else []
+            prefix = [args.command] if args.command in {"dream", "kat"} else []
             result = subprocess.call([sys.executable, "-B", "-X", "utf8", str(ROOT / "scripts" / entrypoints[args.command]),
                                       *prefix, *args.arguments])
             if result == 0 and args.command == 'runtime' and '--help' not in args.arguments:
