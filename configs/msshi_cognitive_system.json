@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "3.2.4",
+  "version": "3.2.5",
   "name": "MSSHI Closed-Loop Cognitive Operating System",
   "documentation": "docs/SISTEM_INTERAKSI_CERDAS_MSSHI.md",
   "principles": {
@@ -1078,7 +1078,7 @@
       "privacy": "3_konten_kreasi",
       "education": "1_belajar_jadi_guru"
     },
-    "expected_upstream_count": 82,
+    "expected_upstream_count": 83,
     "governed_upstream_ids": [
       "higgsfield-skills",
       "remotion-skills",
@@ -1161,7 +1161,8 @@
       "learnharness",
       "9router",
       "sherlock",
-      "triposr"
+      "triposr",
+      "agentic-voice-ai-sdk"
     ]
   }
 }

@@ -1620,6 +1620,29 @@
       "requires": "Notebook Colab interaktif (dijalankan manual oleh pengguna) atau GPU >= 6 GB VRAM; laptop 4 GB tetap mendapat lembar kerja 3D luring tanpa GPU.",
       "license": "MIT",
       "background_model_calls": false
+    },
+    {
+      "id": "agentic-voice-ai-sdk",
+      "source": "https://github.com/ahmedeltaher/Agnentic-Voice-AI-SDK",
+      "source_type": "git",
+      "revision": "d8f37973715e9b19e4e0124dcecd6d0528e77750",
+      "verification": "primary-source/README-MIT-license reviewed 2026-12-02; clean-room Python 7-emotion + acoustic consent gate + PII redactor + work-focus cadence implemented in scripts/msshi_voice_emotion.py (Kotlin/Android SDK not bundled)",
+      "status": "architecture-reference",
+      "auto_start": false,
+      "domain": "voice",
+      "kind": "architecture-reference",
+      "pack": "core",
+      "roles": [
+        "yukino",
+        "shizuka",
+        "val",
+        "kiki-chii",
+        "shikaku"
+      ],
+      "use_when": "Inspirasi arsitektur deteksi 7 emosi suara on-device berbasis izin eksplisit (opt-in consent gate), EmotionAwareAI yang tetap disiplin pada pekerjaan, dan PiiRedactor transkrip lokal pada MSSHIVoice.",
+      "requires": "Python stdlib murni di scripts/msshi_voice_emotion.py (0 MB RAM tambahan, 0 cloud call); SDK Kotlin/Android upstream tidak di-vendor.",
+      "license": "MIT",
+      "background_model_calls": false
     }
   ]
 }

@@ -292,7 +292,8 @@ def interaction_policy(session_info:dict|None=None,*,home:Path|None=None,resourc
                 "Higgsfield/Meshy when content creation is needed, assumptions, and checkpoints) so the user can edit/approve it before heavy execution. ")
     ops=("Natural triggers (no /commands): call msshi_find_skill when asked what skill helps; "
          "call msshi_interaction_status to inspect active/completed jobs in this session; "
-         "if a crashed process left a stale lock, inspect status and call recover_lock (never auto-retry interrupted paid calls).")
+         "if a crashed process left a stale lock, inspect status and call recover_lock (never auto-retry interrupted paid calls). "
+         "Voice & Emotion: keep bot persona/gender natural (max 1 brief empathetic beat) while staying 100% focused on task execution.")
     return header+tier0+grand_plan+mode_rule+ops
 
 class Controller:

@@ -1064,6 +1064,20 @@
       "license_url": "https://raw.githubusercontent.com/VAST-AI-Research/TripoSR/107cefdc244c39106fa830359024f6a2f1c78871/LICENSE",
       "license_sha256": "ade0a66629bdd7e01e46b3296b3851cff0fd27989bca53da470ad6e96ed620fb",
       "status": "pinned_license_read; external interactive Colab notebook reference only (0 weights bundled)"
+    },
+    {
+      "id": "agentic-voice-ai-sdk",
+      "source": "https://github.com/ahmedeltaher/Agnentic-Voice-AI-SDK",
+      "revision": "d8f37973715e9b19e4e0124dcecd6d0528e77750",
+      "license": "MIT",
+      "copyright_lines": [
+        "MIT License",
+        "Copyright (c) 2026 Android Voice AI SDK Contributors",
+        "The above copyright notice and this permission notice shall be included in all"
+      ],
+      "license_url": "https://raw.githubusercontent.com/ahmedeltaher/Agnentic-Voice-AI-SDK/d8f37973715e9b19e4e0124dcecd6d0528e77750/README.md",
+      "license_sha256": "1da042508bf30137292fedc0f77db65ac39bea0286bbdbb90bafd54cb5bf2f91",
+      "status": "pinned_license_read; architecture reference only, original stdlib emotion/gender/cadence/PII engine in scripts/msshi_voice_emotion.py"
     }
   ],
   "additional_runtime_terms": {

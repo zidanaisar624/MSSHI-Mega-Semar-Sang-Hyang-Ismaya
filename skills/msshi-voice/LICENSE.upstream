@@ -27,4 +27,5 @@ SOFTWARE.
 ---
 
 2. **ThaungThanHan/hermes-omnivoice** (`21d2900c392247dc52d706fee956f08dbfc3c5ea`) — MIT License.
-3. **k2-fsa/OmniVoice** (`c5fdb5ccb189668d56333f77ba2629f4cd7535f4`) — Engine code Apache-2.0; pretrained model weights **CC-BY-NC** (non-commercial; never bundled inside this MIT repository, downloaded separately by user via `msshi voice --install-runtime`).
+3. **ahmedeltaher/Agnentic-Voice-AI-SDK** (`d8f37973715e9b19e4e0124dcecd6d0528e77750`) — MIT License (architecture reference only: consent-gated on-device emotion detection, emotion-aware AI prompt boundary, and local PII redaction cleanly re-implemented in Python stdlib in `scripts/msshi_voice_emotion.py`; no upstream Kotlin/Android binaries or source files are vendored).
+4. **k2-fsa/OmniVoice** (`c5fdb5ccb189668d56333f77ba2629f4cd7535f4`) — Engine code Apache-2.0; pretrained model weights **CC-BY-NC** (non-commercial; never bundled inside this MIT repository, downloaded separately by user via `msshi voice --install-runtime`).

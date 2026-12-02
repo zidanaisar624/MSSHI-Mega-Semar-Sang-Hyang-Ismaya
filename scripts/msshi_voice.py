@@ -37,6 +37,7 @@ if _SCRIPTS_DIR not in sys.path:
 
 import msshi_hermes_profiles as hp
 import msshi_integrations as integ
+import msshi_voice_emotion as vemo
 import omnivoice_prosody_router as router
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -50,6 +51,7 @@ VOICE_LICENSES = {
     "msshi_voice_bridge": "MIT",
     "hermes_talk_upstream": f"{HERMES_TALK_LICENSE} (TheSmokeDev/hermes-talk@{HERMES_TALK_PIN[:8]})",
     "hermes_omnivoice_wrapper": "MIT (ThaungThanHan/hermes-omnivoice@21d2900c)",
+    "agentic_voice_emotion_architecture": "MIT (clean-room inspired by ahmedeltaher/Agnentic-Voice-AI-SDK@d8f37973)",
     "omnivoice_code": "Apache-2.0",
     "omnivoice_model_weights": "CC-BY-NC (non-commercial model weights; separate from MIT code)",
 }
@@ -118,7 +120,12 @@ def voice_doctor(home: Path) -> dict[str, Any]:
     role_bindings = {}
     for pname in profile_names:
         resolved = router.resolve_voice_role(home, pname)
-        pros = router.parameters(resolved["resolved_role"], "normal")
+        pros = router.parameters(
+            resolved["resolved_role"],
+            "normal",
+            gender=resolved["gender"],
+            voice_instruct=resolved["voice_instruct"],
+        )
         role_bindings[pname] = {
             **resolved,
             "speed": pros["speed"],
@@ -129,12 +136,21 @@ def voice_doctor(home: Path) -> dict[str, Any]:
 
     return {
         "schema_version": 1,
-        "engine": "MSSHIVoice (hermes-talk cascade + local OmniVoice persona router)",
+        "engine": "MSSHIVoice (hermes-talk cascade + local OmniVoice human-cadence, gender & emotion router)",
         "hermes_home": str(home),
         "checked_at_utc": datetime.now(timezone.utc).isoformat(),
         "auto_start": False,
         "model_calls": 0,
         "network_calls": 0,
+        "human_cadence_and_emotion_engine": {
+            "enabled": True,
+            "emotions_supported": list(vemo.EMOTIONS),
+            "name_to_gender_auto_inference": True,
+            "acoustic_analysis_opt_in_consent_required": True,
+            "pii_redactor_available": True,
+            "work_focus_guardrail": True,
+            "omnivoice_nonverbal_tags_supported": sorted(vemo.OMNIVOICE_NONVERBAL_TAGS),
+        },
         "components": {
             "1_microphone": {
                 "status": "HARDWARE_DETECTED_NOT_LIVE_TESTED" if (win_mic_count or 0) > 0 else "NOT_LIVE_TESTED_PASSIVE_CHECK",
@@ -182,6 +198,12 @@ def pilot_turn(
     reply_author: str = "",
     active_session: str = "",
     state: str = "normal",
+    emotion: str | None = None,
+    humanize: bool = False,
+    consent_emotion: bool = False,
+    audio_sample: Path | None = None,
+    redact_pii: bool = False,
+    persona_hint: str = "",
 ) -> dict[str, Any]:
     """Deterministic bound-session push-to-talk pilot (0 paid calls, 0 writes to C:, idempotent turn_id)."""
     home = integ.checked(hp.normalize_hermes_root(home))
@@ -226,13 +248,17 @@ def pilot_turn(
             "model_calls": 0,
         }
 
+    pii_report = vemo.redact_voice_pii(utterance) if (redact_pii and utterance) else None
+    safe_utterance = pii_report["redacted_text"] if pii_report is not None else utterance
+
     # Guard 3: Ambiguous voice tool command requires explicit confirmation before execution
-    if utterance and _AMBIGUOUS_VOICE_ACTION_RE.search(utterance):
+    if safe_utterance and _AMBIGUOUS_VOICE_ACTION_RE.search(safe_utterance):
         return {
             "status": "HOLD_AMBIGUOUS_VOICE_ACTION_NEEDS_CONFIRMATION",
             "session_id": sid,
             "turn_id": tid,
-            "utterance": utterance,
+            "utterance": safe_utterance,
+            "pii_redaction": pii_report,
             "tool_executed": False,
             "voice_grants_tool_approval": False,
             "confirmation_prompt": "Perintah suara masih ambigu; sebutkan objek spesifik dan konfirmasi sebelum alat dijalankan.",
@@ -241,12 +267,44 @@ def pilot_turn(
 
     # Speaker follows visible reply author (e.g. Shizuka relaying Val speaks as Shizuka)
     effective_speaker = str(reply_author or profile_name).strip()
-    role_info = router.resolve_voice_role(home, effective_speaker)
+    role_info = router.resolve_voice_role(home, effective_speaker, persona_hint=persona_hint)
     resolved_role = role_info["resolved_role"]
-    visible_reply = str(reply_text or utterance or "Halo, siap melanjutkan sesi.")
-    spoken = router.normalize(visible_reply, resolved_role)
+    visible_reply = str(reply_text or safe_utterance or "Halo, siap melanjutkan sesi.")
+    acoustic_report = (
+        vemo.analyze_wav_acoustics(audio_sample, consent_granted=consent_emotion)
+        if audio_sample is not None
+        else None
+    )
+    emotion_report = vemo.detect_turn_emotion(
+        safe_utterance,
+        visible_reply,
+        state=state,
+        explicit_emotion=emotion,
+        acoustics=acoustic_report,
+    )
+    detected_emotion = emotion_report["emotion"]
+    allow_nv = detected_emotion != "SERIOUS_FOCUSED"
+    spoken_base = router.normalize(visible_reply, resolved_role, allow_nonverbal=allow_nv)
+    pros = router.parameters(
+        resolved_role,
+        state,
+        gender=role_info["gender"],
+        voice_instruct=role_info["voice_instruct"],
+        emotion=detected_emotion,
+    )
+    cadence = vemo.compose_human_cadence(
+        spoken_base,
+        role=resolved_role,
+        gender=role_info["gender"],
+        base_voice_instruct=role_info["voice_instruct"],
+        base_speed=pros["speed"],
+        base_pause_ms=pros["pause_ms"],
+        emotion=detected_emotion,
+        humanize=humanize,
+    )
+    spoken = cadence["spoken_text"] if humanize else spoken_base
     sentences = router.split_sentences(spoken)
-    pros = router.parameters(resolved_role, state)
+    directive = vemo.build_work_grounded_directive(resolved_role, role_info["gender"], detected_emotion)
 
     event = {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
@@ -254,6 +312,8 @@ def pilot_turn(
         "profile_name": profile_name,
         "reply_author": effective_speaker,
         "resolved_voice_role": resolved_role,
+        "gender": role_info["gender"],
+        "emotion": detected_emotion,
         "turn_id": tid,
         "state": state,
     }
@@ -272,6 +332,11 @@ def pilot_turn(
         "spoken_text": spoken,
         "sentence_count": len(sentences),
         "prosody": pros,
+        "emotion_report": emotion_report,
+        "acoustic_report": acoustic_report,
+        "cadence_plan": cadence,
+        "work_focus_directive": directive,
+        "pii_redaction": pii_report,
         "council_calls": 0 if resolved_role in {"yukino", "shizuka", "neutral"} else None,
         "voice_grants_delegation_or_publish_approval": False,
         "stt_cache_confined_to_hermes_home": True,
@@ -287,16 +352,57 @@ def preview_turn(
     *,
     state: str = "normal",
     synthesize_wav: Path | None = None,
+    utterance: str = "",
+    emotion: str | None = None,
+    humanize: bool = False,
+    consent_emotion: bool = False,
+    audio_sample: Path | None = None,
+    redact_pii: bool = False,
+    persona_hint: str = "",
 ) -> dict[str, Any]:
-    """Demonstrate chat-text preservation vs spoken normalization + persona prosody (and optional local WAV)."""
+    """Demonstrate chat-text preservation vs human-cadence spoken normalization, gender, emotion & optional local WAV."""
     home = integ.checked(hp.normalize_hermes_root(home))
     if state not in router.STATES:
         raise ValueError(f"Unsupported voice state: {state}")
-    role_info = router.resolve_voice_role(home, profile_name)
+    pii_report = vemo.redact_voice_pii(utterance) if (redact_pii and utterance) else None
+    safe_utterance = pii_report["redacted_text"] if pii_report is not None else utterance
+    role_info = router.resolve_voice_role(home, profile_name, persona_hint=persona_hint)
     resolved_role = role_info["resolved_role"]
-    spoken = router.normalize(text, resolved_role)
+    acoustic_report = (
+        vemo.analyze_wav_acoustics(audio_sample, consent_granted=consent_emotion)
+        if audio_sample is not None
+        else None
+    )
+    emotion_report = vemo.detect_turn_emotion(
+        safe_utterance,
+        text,
+        state=state,
+        explicit_emotion=emotion,
+        acoustics=acoustic_report,
+    )
+    detected_emotion = emotion_report["emotion"]
+    allow_nv = detected_emotion != "SERIOUS_FOCUSED"
+    spoken_base = router.normalize(text, resolved_role, allow_nonverbal=allow_nv)
+    pros = router.parameters(
+        resolved_role,
+        state,
+        gender=role_info["gender"],
+        voice_instruct=role_info["voice_instruct"],
+        emotion=detected_emotion,
+    )
+    cadence = vemo.compose_human_cadence(
+        spoken_base,
+        role=resolved_role,
+        gender=role_info["gender"],
+        base_voice_instruct=role_info["voice_instruct"],
+        base_speed=pros["speed"],
+        base_pause_ms=pros["pause_ms"],
+        emotion=detected_emotion,
+        humanize=humanize,
+    )
+    spoken = cadence["spoken_text"] if humanize else spoken_base
     sentences = router.split_sentences(spoken)
-    pros = router.parameters(resolved_role, state)
+    directive = vemo.build_work_grounded_directive(resolved_role, role_info["gender"], detected_emotion)
     out: dict[str, Any] = {
         "profile_name": profile_name,
         **role_info,
@@ -306,6 +412,11 @@ def preview_turn(
         "sentence_count": len(sentences),
         "sentences": sentences,
         "prosody": pros,
+        "emotion_report": emotion_report,
+        "acoustic_report": acoustic_report,
+        "cadence_plan": cadence,
+        "work_focus_directive": directive,
+        "pii_redaction": pii_report,
         "wav_output": None,
         "model_calls": 0,
     }
@@ -319,26 +430,35 @@ def preview_turn(
         with tempfile.TemporaryDirectory(prefix="msshi-voice-preview-", dir=str(runtime / "temp")) as tmp:
             txt_file = Path(tmp) / "turn.txt"
             txt_file.write_text(text, encoding="utf-8")
+            cmd = [
+                str(py_bin),
+                "-B",
+                "-X",
+                "utf8",
+                str(worker),
+                "--home",
+                str(home),
+                "--role",
+                profile_name,
+                "--state",
+                state,
+                "--text-file",
+                str(txt_file),
+                "--output",
+                str(synthesize_wav),
+                "--format",
+                "wav",
+                "--emotion",
+                detected_emotion,
+            ]
+            if safe_utterance:
+                cmd.extend(["--utterance", safe_utterance])
+            if persona_hint:
+                cmd.extend(["--persona-hint", persona_hint])
+            if humanize:
+                cmd.append("--humanize")
             subprocess.run(
-                [
-                    str(py_bin),
-                    "-B",
-                    "-X",
-                    "utf8",
-                    str(worker),
-                    "--home",
-                    str(home),
-                    "--role",
-                    profile_name,
-                    "--state",
-                    state,
-                    "--text-file",
-                    str(txt_file),
-                    "--output",
-                    str(synthesize_wav),
-                    "--format",
-                    "wav",
-                ],
+                cmd,
                 env=env,
                 stdin=subprocess.DEVNULL,
                 check=True,
@@ -535,6 +655,10 @@ def serve_cascade(home: Path, *, host: str = "127.0.0.1", port: int = 8791, defa
             state = str(body.get("state") or "normal").strip()
             if state not in router.STATES:
                 state = "normal"
+            req_emotion = str(body.get("emotion") or "").strip().upper()
+            req_utterance = str(body.get("utterance") or "").strip()
+            req_persona_hint = str(body.get("persona_hint") or "").strip()
+            req_humanize = bool(body.get("humanize", bool(req_emotion or req_utterance)))
             if not text:
                 self._send_json(400, {"error": "Missing 'input' text"})
                 return
@@ -570,6 +694,14 @@ def serve_cascade(home: Path, *, host: str = "127.0.0.1", port: int = 8791, defa
                     "--format",
                     "wav",
                 ]
+                if req_emotion in vemo.EMOTIONS:
+                    cmd.extend(["--emotion", req_emotion])
+                if req_utterance:
+                    cmd.extend(["--utterance", req_utterance[:1000]])
+                if req_persona_hint:
+                    cmd.extend(["--persona-hint", req_persona_hint[:300]])
+                if req_humanize:
+                    cmd.append("--humanize")
                 with proc_lock:
                     prior = active_proc.get("proc")
                     if prior is not None and prior.poll() is None:
@@ -648,6 +780,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--profile", default="default", help="Profil target untuk --preview-turn / --pilot-turn.")
     parser.add_argument("--text", default="Halo! Detail kode sudah siap di layar. Lihat https://doi.org/10.1000/test ya.", help="Teks balasan untuk --preview-turn / --pilot-turn.")
     parser.add_argument("--synthesize-wav", type=Path, help="Opsional: render WAV lokal saat --preview-turn.")
+    parser.add_argument("--humanize", action="store_true", help="Aktifkan irama bicara manusiawi (jeda klausa mikro + pembuka empatik singkat tetap fokus kerja).")
+    parser.add_argument("--emotion", choices=vemo.EMOTIONS, help="Override eksplisit 7 emosi percakapan (NEUTRAL/HAPPY/EXCITED/SAD_EMPATHETIC/CALM_REASSURING/SERIOUS_FOCUSED/TIRED).")
+    parser.add_argument("--consent-emotion", action="store_true", help="Izin eksplisit opt-in analisis akustik WAV lokal (0 cloud call).")
+    parser.add_argument("--audio-sample", type=Path, help="Path berkas WAV lokal opsional untuk analisis prosodi akustik opt-in.")
+    parser.add_argument("--redact-pii", action="store_true", help="Aktifkan redaksi PII lokal (NIK, HP Indonesia, email, kartu, token) pada transkrip ujaran.")
+    parser.add_argument("--persona-hint", default="", help="Petunjuk singkat persona bot kustom untuk inferensi gender/suara.")
+    parser.add_argument("--infer-gender", metavar="BOT_NAME", help="Periksa inferensi gender (laki-laki/perempuan) dan OmniVoice instruct untuk nama bot apa pun (0 kredit).")
     parser.add_argument("--serve-cascade", action="store_true", help="Jalankan server loopback OpenAI-compatible /v1/audio/speech untuk hermes-talk.")
     parser.add_argument("--host", default="127.0.0.1", help="Host bind (wajib loopback: 127.0.0.1 / ::1 / localhost).")
     parser.add_argument("--port", type=int, default=8791, help="Port bind loopback (default 8791).")
@@ -659,7 +798,21 @@ def main(argv: list[str] | None = None) -> int:
         home = integ.checked(hp.normalize_hermes_root(args.home))
         if args.serve_cascade:
             return serve_cascade(home, host=args.host, port=args.port, default_profile=args.default_profile)
-        if args.doctor:
+        if args.infer_gender:
+            role_info = router.resolve_voice_role(home, args.infer_gender, persona_hint=args.persona_hint)
+            pros = router.parameters(
+                role_info["resolved_role"],
+                args.state or "normal",
+                gender=role_info["gender"],
+                voice_instruct=role_info["voice_instruct"],
+            )
+            result = {
+                **role_info,
+                "prosody": pros,
+                "model_calls": 0,
+                "network_calls": 0,
+            }
+        elif args.doctor:
             result = voice_doctor(home)
         elif args.pilot_turn:
             result = pilot_turn(
@@ -672,6 +825,12 @@ def main(argv: list[str] | None = None) -> int:
                 reply_author=args.reply_author,
                 active_session=args.active_session,
                 state=args.state or "normal",
+                emotion=args.emotion,
+                humanize=args.humanize,
+                consent_emotion=args.consent_emotion,
+                audio_sample=args.audio_sample,
+                redact_pii=args.redact_pii,
+                persona_hint=args.persona_hint,
             )
         elif args.preview_turn:
             result = preview_turn(
@@ -680,6 +839,13 @@ def main(argv: list[str] | None = None) -> int:
                 args.text,
                 state=args.state or "normal",
                 synthesize_wav=args.synthesize_wav,
+                utterance=args.utterance,
+                emotion=args.emotion,
+                humanize=args.humanize,
+                consent_emotion=args.consent_emotion,
+                audio_sample=args.audio_sample,
+                redact_pii=args.redact_pii,
+                persona_hint=args.persona_hint,
             )
         elif args.install_talk:
             result = install_hermes_talk(home, dry_run=args.dry_run)

@@ -1,5 +1,12 @@
 # Changelog MSSHI
 
+## v3.2.5 - 2026-12-02
+
+- Upgraded **`MSSHIVoice` with Human-Cadence, Name-to-Gender (`Laki-laki`/`Perempuan`), & Work-Disciplined 7-Emotion Engine (`scripts/msshi_voice_emotion.py`, `scripts/omnivoice_prosody_router.py`, `scripts/msshi_voice.py`, `skills/msshi-voice/`, `85` bundled skills, `83` pinned upstreams, `0` orphans)**:
+  - **Name-to-Gender & Validated OmniVoice Voice-Design Resolver (`--infer-gender`):** Locks the 5 MuZA personas (`yukino`, `shizuka`, `val`, `kiki-chii` = `female`; `shikaku` / `sir-robot` = `male`) and automatically infers `male` (`laki-laki`) vs `female` (`perempuan`) for custom Bot Forge profiles from Indonesian/Japanese/international names, honorifics (`Pak/Mas/Bang/Mr` vs `Bu/Mbak/Neng/Ms`), persona hints, or explicit `msshi-runtime/voice-role-map.json` overrides. Fixed invalid `"adult"` instruct token in `ENGINE_VOICES["neutral"]` (`"female, young adult, moderate pitch"` / `"male, young adult, low pitch"`) so every generated `instruct:` strictly obeys `k2-fsa/OmniVoice` `_INSTRUCT_VALID_EN` rules.
+  - **Clean-Room 7-Emotion Engine, Consent-Gated Local WAV Acoustics, & Local PII Redactor** inspired by MIT `ahmedeltaher/Agnentic-Voice-AI-SDK` (`d8f37973`, architecture reference only; `0 MB` extra idle RAM, `0` cloud calls): classifies `NEUTRAL`, `HAPPY`, `EXCITED`, `SAD_EMPATHETIC`, `CALM_REASSURING`, `SERIOUS_FOCUSED`, and `TIRED`; gates on-device PCM WAV prosody analysis strictly behind explicit user consent (`--consent-emotion`); and locally redacts Indonesian NIK, `+62`/`08xx` phone numbers, emails, payment cards, and secret tokens (`--redact-pii`).
+  - **Natural Conversational Cadence with Work-Focus Anchor (`--humanize`):** Splits spoken speech into clause-level breath beats with variable micro-pauses (`stitch_wav_segments`), preserves OmniVoice's 13 native non-verbal tags (`[laughter]`, `[sigh]`, `[surprise-oh]`, etc., suppressed automatically in `SERIOUS_FOCUSED`/`incident`) while stripping unknown stage tags, and caps empathetic openers at 1 short human beat before returning to crisp, disciplined task execution (`chat_text_preserved` stays 100% untouched).
+
 ## v3.2.4 - 2026-12-01
 
 - Added **Pre-Flight Token & Cost Estimator, Atomic Shared-Balance Ledger, & 60-Example Indonesian Active-Turn Classifier (`scripts/msshi_estimate.py`, `configs/model_pricing.json`, `configs/benchmarks/id_turn_calibration_60.json`, CLI `msshi estimate`)**:
