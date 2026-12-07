@@ -142,7 +142,7 @@ def probe_loopback_bridge(url: str) -> dict[str, Any]:
         raise ValueError(f"Refusing non-loopback external bridge host '{host}'. Start with 127.0.0.1 / localhost.")
     probe_url = f"{parsed.scheme}://{parsed.netloc}/v1/models"
     try:
-        req = Request(probe_url, headers={"User-Agent": "MSSHI-Combo-Capability-Probe/3.2.5"})
+        req = Request(probe_url, headers={"User-Agent": "MSSHI-Combo-Capability-Probe/3.3.0"})
         with urlopen(req, timeout=5) as resp:
             status = getattr(resp, "status", 200)
             _ = resp.read(65536)

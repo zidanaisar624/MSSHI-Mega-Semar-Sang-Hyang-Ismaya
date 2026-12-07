@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "3.2.5",
+  "version": "3.3.0",
   "name": "MSSHI Closed-Loop Cognitive Operating System",
   "documentation": "docs/SISTEM_INTERAKSI_CERDAS_MSSHI.md",
   "principles": {

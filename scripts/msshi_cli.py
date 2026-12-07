@@ -1399,6 +1399,7 @@ def main(argv=None):
     launcher = subparsers.add_parser("bootstrap", help="Pasang launcher global dari rilis lokal.")
     launcher.add_argument("--no-path", action="store_true", help="Jangan ubah PATH user.")
     launcher.add_argument("--light", action="store_true", help="Stage Light Build ringan (<= 50 MB) tanpa aset besar atau penyalinan PDF otomatis.")
+    launcher.add_argument("--skip-profile-migration", action="store_true", help="Perbarui rilis CLI saja; pertahankan semua konfigurasi profil.")
     launcher.add_argument("--no-pdf", action="store_true", help="Lewati penyalinan otomatis panduan PDF.")
     launcher.add_argument("--pdf-version", help="Pilih versi panduan; default latest.")
     launcher.add_argument("--pdf-dest", type=Path, help="Folder PDF; default Downloads/MSSHI_Manuals.")
@@ -1456,7 +1457,7 @@ def main(argv=None):
             if args.command == "bootstrap":
                 current = active_script(home)
                 validate_release(ROOT, release_version(current.parents[1] if current else ROOT))
-                migration = migrate_runtime(ROOT)
+                migration = 0 if args.skip_profile_migration else migrate_runtime(ROOT)
                 if migration:
                     return migration
                 light_boot = bool(getattr(args, "light", False) or (ROOT / "configs" / "light_build_active.json").is_file())

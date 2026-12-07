@@ -200,7 +200,7 @@ def audit(repo, home, package_only=False, baseline_override=None):
     rows = {row["id"]: row for row in entries}
     bundled = [row for row in matrix["skills"] if row.get("status") == "bundled"]
     observed_skills = [file.parent for file in (repo / "skills").rglob("SKILL.md") if file.is_file()]
-    record("v31_version_inventory", str(version.get("version", "")).startswith(("3.1.", "3.2."))
+    record("v31_version_inventory", str(version.get("version", "")).startswith(("3.1.", "3.2.", "3.3."))
            and version.get("bundled_skills") == len(bundled) == len(observed_skills)
            and version.get("external_sources") == len(entries),
            {"version": version.get("version"), "declared_skills": version.get("bundled_skills"),

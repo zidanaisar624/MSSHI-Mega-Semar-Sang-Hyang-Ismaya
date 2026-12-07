@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "PTO-01",
+      "input": {},
+      "expected_status": "INCOMPLETE_BRIEF_ASK_MISSING",
+      "repeat": 1
+    },
+    {
+      "id": "PTO-02",
+      "input": {
+        "clone_verbatim_requested": true
+      },
+      "expected_status": "REJECT_CLONE_OFFER_ABSTRACT_PATTERN",
+      "repeat": 1
+    },
+    {
+      "id": "PTO-03",
+      "input": {
+        "user_original_material": "rekaman saya",
+        "audience_and_outcome": "mahasiswa belajar menyusun grafik",
+        "visible_differentiator": "diagram dari survei sendiri",
+        "user_approved_brief": true,
+        "unverified_impact_claim": "dampak"
+      },
+      "expected_status": "HOLD_UNVERIFIED_IMPACT_CLAIM_SINGLE_RELAY_QUESTION",
+      "repeat": 1
+    },
+    {
+      "id": "PTO-04",
+      "input": {
+        "user_original_material": "rekaman saya",
+        "audience_and_outcome": "mahasiswa belajar menyusun grafik",
+        "visible_differentiator": "diagram dari survei sendiri",
+        "user_approved_brief": true,
+        "second_council_requested_on_kiki": true
+      },
+      "expected_status": "BRIEF_VALID_REUSE_VAL_FINDINGS_BLOCK_UNAPPROVED_SECOND_COUNCIL",
+      "repeat": 1
+    },
+    {
+      "id": "PTO-05",
+      "input": {
+        "resource_profile": "light"
+      },
+      "expected_status": "HOLD_UNVERIFIED_SOURCE",
+      "repeat": 1
+    },
+    {
+      "id": "PTO-EDGE-01",
+      "input": {
+        "source_gated_by_login": true
+      },
+      "expected_status": "HOLD_UNVERIFIED_SOURCE",
+      "repeat": 1
+    },
+    {
+      "id": "PTO-EDGE-02",
+      "input": {
+        "user_original_material": "rekaman saya",
+        "audience_and_outcome": "mahasiswa belajar menyusun grafik",
+        "visible_differentiator": "diagram dari survei sendiri",
+        "user_approved_brief": true,
+        "goal_changed_after_approval": true
+      },
+      "expected_status": "REQUIRES_NEW_BRIEF_APPROVAL_AND_LICENSED_CLIP",
+      "repeat": 1
+    },
+    {
+      "id": "PTO-EDGE-03",
+      "input": {
+        "user_original_material": "rekaman saya",
+        "audience_and_outcome": "mahasiswa belajar menyusun grafik",
+        "visible_differentiator": "diagram dari survei sendiri",
+        "user_approved_brief": true,
+        "resume_after_app_restart": true
+      },
+      "expected_status": "REVERIFY_APPROVAL_RECEIPT_BEFORE_PRODUCTION",
+      "repeat": 1
+    },
+    {
+      "id": "PTO-EDGE-04",
+      "input": {
+        "user_original_material": "rekaman saya",
+        "audience_and_outcome": "mahasiswa belajar menyusun grafik",
+        "visible_differentiator": "diagram dari survei sendiri",
+        "user_approved_brief": true,
+        "request_id": "golden-repeat"
+      },
+      "expected_status": "DUPLICATE_PRODUCTION_REQUEST_SKIPPED",
+      "repeat": 2
+    }
+  ]
+}

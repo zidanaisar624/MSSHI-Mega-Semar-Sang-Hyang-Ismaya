@@ -101,7 +101,7 @@ class V323FeaturesTests(unittest.TestCase):
             )
             self.assertEqual(turn["resolved_role"], "shikaku")
             self.assertIn("```python", turn["chat_text_preserved"])
-            self.assertIn("Detail kode sudah tertulis di layar", turn["spoken_text"])
+            self.assertIn("Contoh kode lengkap ada di layar", turn["spoken_text"])
             self.assertNotIn("https://", turn["spoken_text"])
 
             # Non-loopback host MUST be rejected

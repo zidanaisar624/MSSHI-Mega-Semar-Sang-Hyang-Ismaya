@@ -1,5 +1,10 @@
 # Changelog MSSHI
 
+## [3.3.0] — 2026-12-07
+
+- Pratinjau saldo bersama di alur interaksi, transkripsi suara lokal opt-in dan empat adaptor brief kreatif dengan validasi yang sama.
+
+
 ## v3.2.5 - 2026-12-02
 
 - Upgraded **`MSSHIVoice` with Human-Cadence, Name-to-Gender (`Laki-laki`/`Perempuan`), & Work-Disciplined 7-Emotion Engine (`scripts/msshi_voice_emotion.py`, `scripts/omnivoice_prosody_router.py`, `scripts/msshi_voice.py`, `skills/msshi-voice/`, `85` bundled skills, `83` pinned upstreams, `0` orphans)**:

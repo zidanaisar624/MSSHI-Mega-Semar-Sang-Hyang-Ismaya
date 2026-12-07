@@ -8,6 +8,7 @@ requires_hermes: ">=0.23.1"
 provides_tools:
   - msshi_interaction_begin
   - msshi_interaction_step
+  - msshi_interaction_estimate
   - msshi_interaction_status
   - msshi_advisor_context
 provides_hooks:
@@ -17,6 +18,10 @@ config_schema:
     type: bool
     default: false
     description: "Explicit local opt-in only: use the existing Main engine for separate Council roles when no explicit Council preset exists."
+  max_dispatch_cost_usd:
+    type: string
+    default: ""
+    description: "Operator-verified USD upper bound for one dispatch including input, output and retries. Blank holds metered dispatch when the shared ledger is active."
   max_tokens:
     type: int
     default: 2048

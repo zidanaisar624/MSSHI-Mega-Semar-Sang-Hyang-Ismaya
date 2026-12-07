@@ -2,14 +2,14 @@
 
 <div align="center">
 
-<img src="assets/avatars/hero-muza-banner.png" alt="MSSHI v3.2.4 Mega Semar Sang Hyang Ismaya Banner" width="98%">
+<img src="assets/avatars/hero-muza-banner.png" alt="MSSHI v3.3.0 Mega Semar Sang Hyang Ismaya Banner" width="98%">
 
-# 🌐 MSSHI v3.2.4 — Mega Semar Sang Hyang Ismaya
+# 🌐 MSSHI v3.3.0 — Mega Semar Sang Hyang Ismaya
 ### *Asisten AI Terpadu untuk Tugas Kuliah Mahasiswa & Dosen (Skripsi, Tesis, Disertasi), Belajar Bareng Sensei, Content Creation, dan Coding*
 
-[![Release](https://img.shields.io/badge/Release-v3.2.4%20Stable-2CE8C6?style=for-the-badge&logo=github&logoColor=black)](VERSION.json)
+[![Release](https://img.shields.io/badge/Release-v3.3.0%20Stable-2CE8C6?style=for-the-badge&logo=github&logoColor=black)](VERSION.json)
 [![Skills](https://img.shields.io/badge/Skills-85%20Bundled%20%2B%206%20Opt--in-FF6B1A?style=for-the-badge)](configs/bot_role_and_skill_matrix.json)
-[![Upstreams](https://img.shields.io/badge/Upstreams-82%20Sources%20Pinned-10B981?style=for-the-badge)](configs/upstreams.json)
+[![Upstreams](https://img.shields.io/badge/Upstreams-83%20Sources%20Pinned-10B981?style=for-the-badge)](configs/upstreams.json)
 [![Skripsi](https://img.shields.io/badge/New-Estimator%20%2B%20PathToOrigin%20%2B%20MSSHIVoice-8B5CF6?style=for-the-badge)](skills/path-to-origin/SKILL.md)
 [![Colab](https://img.shields.io/badge/Colab-MuZA__Search%20%2B%20Skripsi%20Builder-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)](https://colab.research.google.com/drive/15ckekQcGu4ssHQMQgXyK1gMMgobVZMFv)
 [![License](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](LICENSE)
@@ -23,7 +23,9 @@
 
 [![Unduh Connect untuk Windows](https://img.shields.io/badge/Unduh-Connect_EXE-19614B)](https://github.com/zidanaisar624/MSSHI-CONNECT/releases/download/v1.0.2/MSSHI-Connect-Portable-win-x64.exe) &nbsp; [![Unduh Doctor untuk Windows](https://img.shields.io/badge/Unduh-Doctor_EXE-775415)](https://github.com/zidanaisar624/MSSHI-DOCTOR/releases/download/v1.2.2/MSSHI-Doctor-Portable-win-x64.exe)
 
-> **v3.2.4 - Paket Lengkap & Sistem Cerdas 5 Misi + 4 Pilar:** instalasi baru memakai default Yukino + 4 spesialis; susunan pengguna lama tetap dipertahankan, **`85` skill bundel (`54` core termasuk `val-doi-research` & `muza-skripsi-template` v1.2 + `31` wrapper termasuk `path-to-origin`, `msshi-voice`, `openverse-sound-design`, `cindy-grand-plan` & `meme-studio-suite`, plus `6` modul opt-in `rea`, `imagination-studio`, `mcp-for-blender`, `raea`, `lemo-opuscar` & `meshy-3d-generation`) / `82` sumber upstream ter-pin (`0` orphan) / `7` plugin inti / `43` keluarga CLI (`msshi estimate`, `msshi combo`, `msshi origin`, `msshi voice`, `msshi learn dag`, `msshi doi`, `msshi skripsi`) / `46` rute aplikasi CLI-Anything**, **Pratinjau Biaya & Ledger Saldo Bersama (`msshi estimate`) + Kalibrasi 60 Giliran Aktif**, **Combo Router Berdaulat (`msshi combo`, `0 MB` idle)**, **Path to Origin 70/30 (`msshi origin`) + Lembar Kerja 3D Luring & Colab Bridge (`MuZA_3D_Colab_Bridge.ipynb`)**, **MSSHIVoice (`hermes-talk` cascade + OmniVoice prosodi per bot + pilot sesi terikat)**, **Openverse Sound Design Rp0 untuk Kiki-Chii**, **DAG Prasyarat & Prediksi Aktif (`msshi learn dag|checkpoint`)**, **Engine Riset DOI 2-Lapis & Auto-Template Skripsi v1.2**, **Win10 4GB Light Build** (`msshi light`), serta **Sistem Interaksi Cerdas** (`msshi system status|route|cycle`). [Sistem Cerdas](docs/SISTEM_INTERAKSI_CERDAS_MSSHI.md) · [Engine DOI 2-Lapis](docs/ELSEVIER_BYOK_AND_2LAYER_ARCHITECTURE.md) · [Win10 Light Build](docs/WIN10_4GB_LIGHT_BUILD.md) · [Catatan perbaikan](docs/V3_1_2_REPAIR.md) · [KAT Coder](docs/CODER_KAT.md) · [Instal lewat agen](INSTALL_FOR_AGENTS.md).
+Pratinjau biaya dan saldo melalui alat `msshi_interaction_estimate`. Coba `msshi voice --install-stt --dry-run` sebelum memasang transkripsi lokal. Gunakan formulir [Path to Origin](adapters/path-to-origin/chatgpt/INSTRUCTIONS_DAN_FORMULIR_MANUAL.md) untuk brief pertama.
+
+> **v3.3.0 - Paket Lengkap & Sistem Cerdas 5 Misi + 4 Pilar:** instalasi baru memakai default Yukino + 4 spesialis; susunan pengguna lama tetap dipertahankan, **`85` skill bundel (`54` core termasuk `val-doi-research` & `muza-skripsi-template` v1.2 + `31` wrapper termasuk `path-to-origin`, `msshi-voice`, `openverse-sound-design`, `cindy-grand-plan` & `meme-studio-suite`, plus `6` modul opt-in `rea`, `imagination-studio`, `mcp-for-blender`, `raea`, `lemo-opuscar` & `meshy-3d-generation`) / `83` sumber upstream ter-pin (`0` orphan) / `7` plugin inti / `43` keluarga CLI (`msshi estimate`, `msshi combo`, `msshi origin`, `msshi voice`, `msshi learn dag`, `msshi doi`, `msshi skripsi`) / `46` rute aplikasi CLI-Anything**, **Pratinjau Biaya & Ledger Saldo Bersama (`msshi estimate`) + Kalibrasi 60 Giliran Aktif**, **Combo Router Berdaulat (`msshi combo`, `0 MB` idle)**, **Path to Origin 70/30 (`msshi origin`) + Lembar Kerja 3D Luring & Colab Bridge (`MuZA_3D_Colab_Bridge.ipynb`)**, **MSSHIVoice (`hermes-talk` cascade + OmniVoice prosodi per bot + pilot sesi terikat)**, **Openverse Sound Design Rp0 untuk Kiki-Chii**, **DAG Prasyarat & Prediksi Aktif (`msshi learn dag|checkpoint`)**, **Engine Riset DOI 2-Lapis & Auto-Template Skripsi v1.2**, **Win10 4GB Light Build** (`msshi light`), serta **Sistem Interaksi Cerdas** (`msshi system status|route|cycle`). [Sistem Cerdas](docs/SISTEM_INTERAKSI_CERDAS_MSSHI.md) · [Engine DOI 2-Lapis](docs/ELSEVIER_BYOK_AND_2LAYER_ARCHITECTURE.md) · [Win10 Light Build](docs/WIN10_4GB_LIGHT_BUILD.md) · [Catatan perbaikan](docs/V3_1_2_REPAIR.md) · [KAT Coder](docs/CODER_KAT.md) · [Instal lewat agen](INSTALL_FOR_AGENTS.md).
 
 > **KAT opsional, termasuk preset MuZA:** tidak diunduh atau diaktifkan otomatis. Pengguna lain dapat memilih endpoint atau perangkat yang memadai melalui wizard Coder.
 
@@ -68,7 +70,7 @@
 
 ### 🎥 Cara lima bot bekerja bersama
 
-<img src="assets/showcases/msshi-visual-explainer.gif" width="96%" alt="Lima babak Semar, pembagian peran, studio kreatif, riset, dan pemulihan di MSSHI v3.2.2">
+<img src="assets/showcases/msshi-visual-explainer.gif" width="96%" alt="Lima babak Semar, pembagian peran, studio kreatif, riset, dan pemulihan di MSSHI v3.3.0">
 
   <br><sub>Semar dan alat sesuai kebutuhan → pembagian tugas lima bot → studio meme Kiki-Chii dan Higgsfield → riset bersama Val → instalasi dan pemulihan. <a href="assets/showcases/msshi-visual-explainer.mp4"><b>Buka video HD (MP4, 1280×720)</b></a></sub>
 
@@ -79,8 +81,8 @@
 ## 🧭 Lima misi dan gerbang perencanaan Cindy
 
 <div align="center">
-  <img src="assets/showcases/showcase-5-missions-overview.png" width="96%" alt="Lima misi MSSHI v3.2.2 dan gerbang peninjauan rencana Cindy">
-  <br><sub>82 skill bundel + 6 opt-in · 76 sumber upstream ter-pin. Misi 02 berfokus pada <b>Riset Untuk S1–S3</b> dengan penekanan <b>Diutamakan S1 Skripsi</b>. Kelima bot dapat menggunakan Cindy Grand-Plan Gate.</sub>
+  <img src="assets/showcases/showcase-5-missions-overview.png" width="96%" alt="Lima misi MSSHI v3.3.0 dan gerbang peninjauan rencana Cindy">
+  <br><sub>85 skill bundel + 6 opt-in · 83 sumber upstream ter-pin. Misi 02 berfokus pada <b>Riset Untuk S1–S3</b> dengan penekanan <b>Diutamakan S1 Skripsi</b>. Kelima bot dapat menggunakan Cindy Grand-Plan Gate.</sub>
 </div>
 
 ---
@@ -186,7 +188,7 @@ flowchart LR
 
 Setiap bot punya berkas [`SOUL.md`](configs/personas/) khusus, batasan otoritas, alokasi skill bundel terukur, profil prosodi **`OmniVoice`**, serta audit otomatis di [`docs/AUDIT_SKILLS_PER_BOT.md`](docs/AUDIT_SKILLS_PER_BOT.md):
 
-| Avatar | Bot &amp; Gelar | Peran &amp; Mandat Eksekusi | Skill &amp; Fitur Andalan `v3.2.2` |
+| Avatar | Bot &amp; Gelar | Peran &amp; Mandat Eksekusi | Skill &amp; Fitur Andalan `v3.3.0` |
 | :---: | :--- | :--- | :--- |
 | <img src="assets/avatars/bot-01-yukino.png" width="84" alt="Yukino Yukinoshita"> | **1. Yukino Yukinoshita**<br>*(Idea Sparring Partner)*<br><sub>Instalasi baru: bot <code>default</code> Hermes</sub> | Menguji ide mentah pengguna agar tajam sebelum masuk produksi; mengatur ritme energi kerja &amp; mengekstrak *brief* jernih untuk Shizuka. | [`configs/personas/yukino.md`](configs/personas/yukino.md) (**28 skill**) · `brainstorming-research-ideas`, `focus-my-energy`, `cindy-grand-plan`, `anti-slop`, `business-sage`. |
 | <img src="assets/avatars/bot-02-shizuka.png" width="84" alt="Sensei Shizuka Hiratsuka"> | **2. Sensei Shizuka Hiratsuka**<br>*(Mastermind Orchestrator)* | Pemimpin orkestrasi tim: merancang strategi Bisnis/BBA/MBA/Pajak RI, menjaga guardrail `TokenShield` (`$1.00`), mendelegasikan tugas, &amp; merangkum hasil akhir untuk manusia. | [`configs/personas/shizuka.md`](configs/personas/shizuka.md) (**32 skill**) · `wise-judgment-and-sovereign-orchestrator`, `cindy-grand-plan`, `business-sage`, `anti-slop`, `muza-skripsi-template`. |
@@ -300,7 +302,7 @@ flowchart LR
 ### Cara Paling Santai (Cukup Copy-Paste ke Chat Agen AI Anda)
 Buka **Hermes Agent, OpenClaw, Claude Code, atau Google Antigravity** yang punya akses terminal &amp; web, lalu kirim pesan ini:
 
-> `Tolong baca https://raw.githubusercontent.com/zidanaisar624/MSSHI-Mega-Semar-Sang-Hyang-Ismaya/main/docs/guides/INSTALL_FOR_AGENTS.md lalu instal dan konfigurasikan MSSHI v3.2.2 untukku tanpa mengubah provider/model asliku!`
+> `Tolong baca https://raw.githubusercontent.com/zidanaisar624/MSSHI-Mega-Semar-Sang-Hyang-Ismaya/main/docs/guides/INSTALL_FOR_AGENTS.md lalu instal dan konfigurasikan MSSHI v3.3.0 untukku tanpa mengubah provider/model asliku!`
 
 ### Atau Pasang Langsung via Terminal &amp; Peluncur 1-Klik
 

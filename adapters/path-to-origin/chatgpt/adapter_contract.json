@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "platform": "chatgpt",
+  "validator": "scripts/msshi_path_to_origin.py",
+  "fixtures": "skills/path-to-origin/fixtures/golden_io_v1.json",
+  "fields": [
+    "user_original_material",
+    "audience_and_outcome",
+    "visible_differentiator"
+  ],
+  "approval_field": "user_approved_brief",
+  "handoff": [
+    "yukino",
+    "shizuka",
+    "val",
+    "kiki-chii"
+  ],
+  "unverified_label": "belum dapat diperiksa"
+}

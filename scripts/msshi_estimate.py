@@ -321,6 +321,7 @@ def estimate_task(
     recalc_single_bot: bool = False,
     single_bot_max_cost_usd: str | float = "0.03",
     input_tokens_post_trim: int = 1200,
+    max_output_tokens: int = 2048,
     model_id: str | None = None,
     include_fallback_attempt: bool = False,
 ) -> dict[str, Any]:
@@ -420,7 +421,7 @@ def estimate_task(
                 )
             rates = pr["rates"]
             in_cost = (Decimal(input_tokens_post_trim * calls_planned) / Decimal(1_000_000)) * _dec(rates["input"])
-            out_cost = (Decimal(600 * calls_planned) / Decimal(1_000_000)) * _dec(rates["output"])
+            out_cost = (Decimal(max(128, min(int(max_output_tokens),8192)) * calls_planned) / Decimal(1_000_000)) * _dec(rates["output"])
             max_cost = _dec(in_cost + out_cost)
             min_cost = _dec(max_cost * Decimal("0.4"))
         else:
@@ -560,7 +561,7 @@ class SharedBalanceLedger:
         locked = self._locked_total(doc)
         return {
             **doc,
-            "locked_total_usd": f"{locked:.2f}",
+            "locked_total_usd": f"{locked:.2f}" if locked == locked.quantize(Decimal("0.01")) else format(locked,"f"),
             "available_above_zero_usd": f"{(bal - locked):.2f}",
             "model_calls": 0,
         }
@@ -569,7 +570,7 @@ class SharedBalanceLedger:
         with self.atomic_lock():
             doc = self._load()
             bal = _dec(doc["balance_usd"])
-            res = _dec(doc["reserve_usd"])
+            res = max(Decimal("1.00"), _dec(doc["reserve_usd"]))
             fx = int(doc.get("fx_idr_per_usd", self.fx_idr))
             locked = self._locked_total(doc)
 
@@ -588,6 +589,10 @@ class SharedBalanceLedger:
                     "allow_billable_call": False,
                 }
             cost = _dec(max_cost_usd)
+            if not cost.is_finite() or cost < 0:
+                raise ValueError("Invalid reservation amount")
+            if job_id in doc.get("active_reservations", {}) or job_id in doc.get("unreconciled_holds", {}):
+                return {"decision": "HOLD_ACTIVE_RESERVATION", "job_id": job_id}
             lowest_remaining = bal - locked - cost
             if lowest_remaining < res:
                 reason = "HOLD_ACTIVE_RESERVATION" if locked > 0 else "HOLD_BELOW_RESERVE"
@@ -597,7 +602,7 @@ class SharedBalanceLedger:
                     "lowest_remaining_idr": int((lowest_remaining * fx).to_integral_value(rounding=ROUND_HALF_UP)),
                     "reserve_idr": int((res * fx).to_integral_value(rounding=ROUND_HALF_UP)),
                 }
-            doc.setdefault("active_reservations", {})[job_id] = f"{cost:.4f}"
+            doc.setdefault("active_reservations", {})[job_id] = format(cost, "f")
             self._save(doc)
             return {
                 "decision": "RESERVED_ALLOW",
@@ -610,10 +615,15 @@ class SharedBalanceLedger:
     def settle(self, job_id: str, actual_cost_usd: str) -> dict[str, Any]:
         with self.atomic_lock():
             doc = self._load()
+            if job_id not in doc.get("active_reservations", {}) and job_id not in doc.get("unreconciled_holds", {}):
+                return {"settled": False, "job_id": job_id}
             doc.get("active_reservations", {}).pop(job_id, None)
             doc.get("unreconciled_holds", {}).pop(job_id, None)
-            new_bal = _dec(doc["balance_usd"]) - _dec(actual_cost_usd)
-            doc["balance_usd"] = f"{new_bal:.2f}"
+            amount = _dec(actual_cost_usd)
+            if not amount.is_finite() or amount < 0:
+                raise ValueError("Invalid settled amount")
+            new_bal = _dec(doc["balance_usd"]) - amount
+            doc["balance_usd"] = f"{new_bal:.2f}" if new_bal == new_bal.quantize(Decimal("0.01")) else format(new_bal, "f")
             self._save(doc)
             return {"settled": True, "job_id": job_id, "balance_usd": doc["balance_usd"]}
 

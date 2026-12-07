@@ -37,6 +37,7 @@ if _SCRIPTS_DIR not in sys.path:
 
 import msshi_hermes_profiles as hp
 import msshi_integrations as integ
+from msshi_voice_ptt import install_stt, runtime as stt_runtime, sanitize_for_speech, talk_session, transcribe_local_wav
 import msshi_voice_emotion as vemo
 import omnivoice_prosody_router as router
 
@@ -104,10 +105,8 @@ def voice_doctor(home: Path) -> dict[str, Any]:
     talk_installed = (talk_dir / "plugin.yaml").is_file() or (talk_dir / "__init__.py").is_file()
     sounddevice_mod = importlib.util.find_spec("sounddevice") is not None
     pyaudio_mod = importlib.util.find_spec("pyaudio") is not None
-    whisper_mod = (
-        importlib.util.find_spec("faster_whisper") is not None
-        or importlib.util.find_spec("whisper") is not None
-    )
+    _, stt_bin, cache = stt_runtime(home)
+    whisper_mod = stt_bin.is_file() and (cache / "model/model.bin").is_file()
     win_mic_count = _windows_passive_mic_count()
     stt_cache_dir = home / "msshi-private" / "stt-cache"
 
@@ -160,14 +159,14 @@ def voice_doctor(home: Path) -> dict[str, Any]:
                 "detail": "Pemeriksaan pasif saja; perekaman mikrofon belum diuji secara langsung dan tidak pernah aktif saat boot.",
             },
             "2_stt": {
-                "status": "READY_LOCAL_DEPS" if (talk_installed and whisper_mod) else "OPTIONAL_NOT_INSTALLED",
+                "status": "READY_LOCAL_DEPS" if whisper_mod else "OPTIONAL_NOT_INSTALLED",
                 "hermes_talk_installed": talk_installed,
                 "hermes_talk_path": str(talk_dir),
                 "hermes_talk_pin": HERMES_TALK_PIN,
                 "local_whisper_available": whisper_mod,
                 "stt_cache_dir": str(stt_cache_dir),
                 "cloud_fallback_on_local_failure": False,
-                "install_hint": "msshi voice --install-talk (opt-in MIT plugin + cascade YAML template)",
+                "install_hint": "msshi voice --install-stt --dry-run",
             },
             "3_session_binding": {
                 "status": "PROVEN_ROLE_ROUTING_AND_TERMINAL_PILOT",
@@ -236,7 +235,9 @@ def pilot_turn(
             if not line.strip():
                 continue
             try:
-                seen_turns.add(str(json.loads(line).get("turn_id") or ""))
+                entry=json.loads(line)
+                if entry.get("session_id")==sid:
+                    seen_turns.add(str(entry.get("turn_id") or ""))
             except ValueError:
                 continue
     if tid in seen_turns:
@@ -284,7 +285,7 @@ def pilot_turn(
     )
     detected_emotion = emotion_report["emotion"]
     allow_nv = detected_emotion != "SERIOUS_FOCUSED"
-    spoken_base = router.normalize(visible_reply, resolved_role, allow_nonverbal=allow_nv)
+    spoken_base = router.normalize(sanitize_for_speech(visible_reply), resolved_role, allow_nonverbal=allow_nv)
     pros = router.parameters(
         resolved_role,
         state,
@@ -317,8 +318,11 @@ def pilot_turn(
         "turn_id": tid,
         "state": state,
     }
-    with ledger_file.open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps(event, ensure_ascii=False) + "\n")
+    # Different profiles can relay the same turn. Serialize the final acceptance
+    # across processes and release the OS lock automatically on process exit.
+    from msshi_voice_ptt import record_turn
+    if not record_turn(ledger_file,event):
+        return {"status":"DUPLICATE_TURN_SKIPPED","session_id":sid,"turn_id":tid,"model_calls":0}
 
     return {
         "status": "TURN_BOUND_AND_PREPARED",
@@ -382,7 +386,7 @@ def preview_turn(
     )
     detected_emotion = emotion_report["emotion"]
     allow_nv = detected_emotion != "SERIOUS_FOCUSED"
-    spoken_base = router.normalize(text, resolved_role, allow_nonverbal=allow_nv)
+    spoken_base = router.normalize(sanitize_for_speech(text), resolved_role, allow_nonverbal=allow_nv)
     pros = router.parameters(
         resolved_role,
         state,
@@ -429,7 +433,7 @@ def preview_turn(
         worker = ROOT / "scripts" / "omnivoice_prosody_router.py"
         with tempfile.TemporaryDirectory(prefix="msshi-voice-preview-", dir=str(runtime / "temp")) as tmp:
             txt_file = Path(tmp) / "turn.txt"
-            txt_file.write_text(text, encoding="utf-8")
+            txt_file.write_text(sanitize_for_speech(text), encoding="utf-8")
             cmd = [
                 str(py_bin),
                 "-B",
@@ -771,6 +775,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--role", help="Peran bot atau profil Hermes (yukino/shizuka/val/kiki-chii/shikaku/default/custom).")
     parser.add_argument("--state", choices=router.STATES, help="Preferensi energi/tempo suara (normal/calm/tired/incident).")
     parser.add_argument("--preview-turn", action="store_true", help="Simulasi 1 giliran suara (chat vs spoken + prosodi) tanpa kredit.")
+    parser.add_argument("--install-stt",action="store_true",help="Pasang pengenal ucapan dan bobot lokal setelah diminta.")
+    parser.add_argument("--talk-session",action="store_true",help="Giliran suara lokal terikat sesi.")
+    parser.add_argument("--simulate-wav",type=Path,help="Simulasi eksplisit menggunakan .transcript.txt.")
+    parser.add_argument("--microphone",help="Nama perangkat mikrofon DirectShow untuk rekaman opt-in.")
+    parser.add_argument("--reply-text",help="Balasan terlihat milik sesi, untuk pemutaran lokal.")
     parser.add_argument("--pilot-turn", action="store_true", help="Uji pilot giliran suara terikat sesi (idempoten turn_id, anti-salah-sesi, guard perintah ambigu).")
     parser.add_argument("--session-id", default="sess-pilot-01", help="ID sesi terikat untuk --pilot-turn.")
     parser.add_argument("--active-session", default="", help="ID sesi aktif saat ini untuk uji pemutusan audio saat pindah tab/bot.")
@@ -812,6 +821,10 @@ def main(argv: list[str] | None = None) -> int:
                 "model_calls": 0,
                 "network_calls": 0,
             }
+        elif args.install_stt:
+            result = install_stt(home,args.dry_run)
+        elif args.talk_session:
+            result = talk_session(home,args,pilot_turn,preview_turn)
         elif args.doctor:
             result = voice_doctor(home)
         elif args.pilot_turn:

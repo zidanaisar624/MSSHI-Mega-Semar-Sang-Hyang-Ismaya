@@ -179,7 +179,7 @@ def main() -> None:
     with TemporaryDirectory(prefix="msshi-semar-") as tmp:
         work = Path(tmp)
         pages = layouts()
-        with ThreadPoolExecutor(max_workers=2) as pool:
+        with ThreadPoolExecutor(max_workers=1) as pool:
             list(pool.map(lambda item: render(work,args.chrome,*item),pages.items()))
         gif,movie = movies(work,args.ffmpeg)
     generated = {v[0]:(ASSETS/v[1],v[2],v[3]) for v in VISUALS.values()}

@@ -2,14 +2,14 @@
 
 <div align="center">
 
-<img src="assets/avatars/hero-muza-banner.png" alt="MSSHI v3.2.4 Mega Semar Sang Hyang Ismaya Banner" width="98%">
+<img src="assets/avatars/hero-muza-banner.png" alt="MSSHI v3.3.0 Mega Semar Sang Hyang Ismaya Banner" width="98%">
 
-# 🌐 MSSHI v3.2.4 — Mega Semar Sang Hyang Ismaya
+# 🌐 MSSHI v3.3.0 — Mega Semar Sang Hyang Ismaya
 ### *Hermes Ultimate Optimizer · 5-Bot Sovereign Sage Suite · Cost Estimator + Path to Origin + MSSHIVoice + Openverse*
 
-[![Release](https://img.shields.io/badge/Release-v3.2.4%20Stable-2CE8C6?style=for-the-badge&logo=github&logoColor=black)](VERSION.json)
+[![Release](https://img.shields.io/badge/Release-v3.3.0%20Stable-2CE8C6?style=for-the-badge&logo=github&logoColor=black)](VERSION.json)
 [![Skills](https://img.shields.io/badge/Skills-85%20Bundled%20%2B%206%20Opt--in-FF6B1A?style=for-the-badge)](configs/bot_role_and_skill_matrix.json)
-[![Upstreams](https://img.shields.io/badge/Upstreams-82%20Sources%20Pinned-10B981?style=for-the-badge)](configs/upstreams.json)
+[![Upstreams](https://img.shields.io/badge/Upstreams-83%20Sources%20Pinned-10B981?style=for-the-badge)](configs/upstreams.json)
 [![Skripsi](https://img.shields.io/badge/New-Estimator%20%2B%20PathToOrigin%20%2B%20MSSHIVoice-8B5CF6?style=for-the-badge)](skills/path-to-origin/SKILL.md)
 [![Colab](https://img.shields.io/badge/Colab-MuZA__Search%20%2B%20Skripsi%20Builder-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)](https://colab.research.google.com/drive/15ckekQcGu4ssHQMQgXyK1gMMgobVZMFv)
 [![License](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](LICENSE)
@@ -23,7 +23,9 @@
 
 [![Download Connect for Windows](https://img.shields.io/badge/Download-Connect_EXE-19614B)](https://github.com/zidanaisar624/MSSHI-CONNECT/releases/download/v1.0.2/MSSHI-Connect-Portable-win-x64.exe) &nbsp; [![Download Doctor for Windows](https://img.shields.io/badge/Download-Doctor_EXE-775415)](https://github.com/zidanaisar624/MSSHI-DOCTOR/releases/download/v1.2.2/MSSHI-Doctor-Portable-win-x64.exe)
 
-> **v3.2.4 Complete Release:** fresh installations assign Yukino to the default profile alongside four specialists. Existing profile layouts are preserved. The package includes **`85` bundled skills (`54` core including `val-doi-research` & `muza-skripsi-template` v1.2 + `31` wrappers including `path-to-origin`, `msshi-voice`, `openverse-sound-design`, `cindy-grand-plan` & `meme-studio-suite`, plus `6` opt-in modules `rea`, `imagination-studio`, `mcp-for-blender`, `raea`, `lemo-opuscar` & `meshy-3d-generation`) / `82` pinned upstream sources (`0` orphans) / `7` native plugins / `43` CLI families (`msshi estimate`, `msshi combo`, `msshi origin`, `msshi voice`, `msshi learn dag`, `msshi doi`, `msshi skripsi`) / `46` CLI-Anything app routes**, **Pre-Flight Cost Estimator & Atomic Shared-Balance Ledger (`msshi estimate`) + 60-Example Indonesian Active-Turn Classifier**, **Sovereign Local Combo Router (`msshi combo`, `0 MB` idle RAM)**, **Path to Origin 70/30 (`msshi origin`) + Offline Zero-GPU 3D Worksheets & Interactive Colab Bridge (`MuZA_3D_Colab_Bridge.ipynb`)**, **MSSHIVoice (`hermes-talk` cascade + local OmniVoice per-bot personas + bound-session pilot)**, **Rp0 Openverse Sound Design for Kiki-Chii**, **Concept Dependency DAG (`msshi learn dag|checkpoint`)**, **Val's 2-Layer Legal DOI Engine & Auto-Template Skripsi v1.2**, **Win10 4GB Light Build** (`msshi light`), and the **5-Mission + 4-Pillar Cognitive OS** (`msshi system`). [Cognitive System](docs/SISTEM_INTERAKSI_CERDAS_MSSHI.md) · [2-Layer DOI Engine](docs/ELSEVIER_BYOK_AND_2LAYER_ARCHITECTURE.md) · [Win10 Light Build](docs/WIN10_4GB_LIGHT_BUILD.md) · [Repair notes](docs/V3_1_2_REPAIR.md) · [Coder KAT](docs/CODER_KAT.md) · [Agent installer guide](INSTALL_FOR_AGENTS.md).
+Preview the shared balance with `msshi_interaction_estimate`. Run `msshi voice --install-stt --dry-run` to inspect local transcription setup. Start a creative brief with the [Path to Origin adapters](adapters/path-to-origin).
+
+> **v3.3.0 Complete Release:** fresh installations assign Yukino to the default profile alongside four specialists. Existing profile layouts are preserved. The package includes **`85` bundled skills (`54` core including `val-doi-research` & `muza-skripsi-template` v1.2 + `31` wrappers including `path-to-origin`, `msshi-voice`, `openverse-sound-design`, `cindy-grand-plan` & `meme-studio-suite`, plus `6` opt-in modules `rea`, `imagination-studio`, `mcp-for-blender`, `raea`, `lemo-opuscar` & `meshy-3d-generation`) / `83` pinned upstream sources (`0` orphans) / `7` native plugins / `43` CLI families (`msshi estimate`, `msshi combo`, `msshi origin`, `msshi voice`, `msshi learn dag`, `msshi doi`, `msshi skripsi`) / `46` CLI-Anything app routes**, **Pre-Flight Cost Estimator & Atomic Shared-Balance Ledger (`msshi estimate`) + 60-Example Indonesian Active-Turn Classifier**, **Sovereign Local Combo Router (`msshi combo`, `0 MB` idle RAM)**, **Path to Origin 70/30 (`msshi origin`) + Offline Zero-GPU 3D Worksheets & Interactive Colab Bridge (`MuZA_3D_Colab_Bridge.ipynb`)**, **MSSHIVoice (`hermes-talk` cascade + local OmniVoice per-bot personas + bound-session pilot)**, **Rp0 Openverse Sound Design for Kiki-Chii**, **Concept Dependency DAG (`msshi learn dag|checkpoint`)**, **Val's 2-Layer Legal DOI Engine & Auto-Template Skripsi v1.2**, **Win10 4GB Light Build** (`msshi light`), and the **5-Mission + 4-Pillar Cognitive OS** (`msshi system`). [Cognitive System](docs/SISTEM_INTERAKSI_CERDAS_MSSHI.md) · [2-Layer DOI Engine](docs/ELSEVIER_BYOK_AND_2LAYER_ARCHITECTURE.md) · [Win10 Light Build](docs/WIN10_4GB_LIGHT_BUILD.md) · [Repair notes](docs/V3_1_2_REPAIR.md) · [Coder KAT](docs/CODER_KAT.md) · [Agent installer guide](INSTALL_FOR_AGENTS.md).
 
 > **KAT is optional, including MuZA preset:** no automatic weight download or activation. It stays disabled on MuZA's current laptop. Users with suitable hardware or an authorized endpoint can opt in through the Coder wizard.
 
@@ -68,7 +70,7 @@
 
 ### 🎥 How the five bots work together
 
-<img src="assets/showcases/msshi-visual-explainer.gif" width="96%" alt="Five scenes showing on-demand tools, team roles, Kiki-Chii’s studio, Val’s research, and recovery in MSSHI v3.2.2">
+<img src="assets/showcases/msshi-visual-explainer.gif" width="96%" alt="Five scenes showing on-demand tools, team roles, Kiki-Chii’s studio, Val’s research, and recovery in MSSHI v3.3.0">
 
 <br><sub>Follow a task through the team, from choosing tools to reviewing creative work and research. The last scene shows where Connect and Doctor fit. <a href="assets/showcases/msshi-visual-explainer.mp4"><b>Watch the HD video (MP4, 1280×720)</b></a></sub>
 
@@ -79,8 +81,8 @@
 ## 🧭 The five missions and Cindy’s planning review
 
 <div align="center">
-  <img src="assets/showcases/showcase-5-missions-overview.png" width="96%" alt="MSSHI v3.2.2 missions and the Cindy planning review">
-  <br><sub>82 bundled skills, 6 optional skills and 76 pinned upstreams. Mission 02 supports undergraduate through doctoral research, with priority for the Indonesian undergraduate thesis. Each bot can use the Cindy Grand-Plan Gate to review a large project before execution.</sub>
+  <img src="assets/showcases/showcase-5-missions-overview.png" width="96%" alt="MSSHI v3.3.0 missions and the Cindy planning review">
+  <br><sub>85 bundled skills, 6 optional skills and 83 pinned upstreams. Mission 02 supports undergraduate through doctoral research, with priority for the Indonesian undergraduate thesis. Each bot can use the Cindy Grand-Plan Gate to review a large project before execution.</sub>
 </div>
 
 ---
@@ -184,7 +186,7 @@ flowchart LR
 
 Every bot carries its own [`SOUL.md`](configs/personas/) persona instructions, domain guardrails, curated bundled skill count, local **`OmniVoice`** prosody, and verified skill allocation audited in [`docs/AUDIT_SKILLS_PER_BOT.md`](docs/AUDIT_SKILLS_PER_BOT.md):
 
-| Avatar | Bot &amp; Title | Core Mandate | Signature `v3.2.2` Stack |
+| Avatar | Bot &amp; Title | Core Mandate | Signature `v3.3.0` Stack |
 | :---: | :--- | :--- | :--- |
 | <img src="assets/avatars/bot-01-yukino.png" width="84" alt="Yukino Yukinoshita"> | **1. Yukino Yukinoshita**<br>*(Idea Sparring Partner)*<br><sub>Fresh install: Hermes <code>default</code> bot</sub> | Stress-tests raw user prompts, structures energy budgets, and crystallizes actionable briefs for Shizuka. | [`configs/personas/yukino.md`](configs/personas/yukino.md) (**28 skills**) · `brainstorming-research-ideas`, `focus-my-energy`, `cindy-grand-plan`, `anti-slop`, `business-sage`. |
 | <img src="assets/avatars/bot-02-shizuka.png" width="84" alt="Sensei Shizuka Hiratsuka"> | **2. Sensei Shizuka Hiratsuka**<br>*(Mastermind Orchestrator)* | Leads execution strategy, Business/MBA/Tax advisory, enforces `TokenShield` (`$1.00`), routes tasks, and synthesizes final client decisions. | [`configs/personas/shizuka.md`](configs/personas/shizuka.md) (**32 skills**) · `wise-judgment-and-sovereign-orchestrator`, `cindy-grand-plan`, `business-sage`, `anti-slop`, `muza-skripsi-template`. |
@@ -290,7 +292,7 @@ flowchart LR
 
 **Fastest Option (Paste into Agent Chat):**
 
-> `Read https://raw.githubusercontent.com/zidanaisar624/MSSHI-Mega-Semar-Sang-Hyang-Ismaya/main/docs/guides/INSTALL_FOR_AGENTS.md, then install and configure MSSHI v3.2.2 for me without overriding my existing LLM provider/model!`
+> `Read https://raw.githubusercontent.com/zidanaisar624/MSSHI-Mega-Semar-Sang-Hyang-Ismaya/main/docs/guides/INSTALL_FOR_AGENTS.md, then install and configure MSSHI v3.3.0 for me without overriding my existing LLM provider/model!`
 
 - **Windows Beginners:** Double-click [`MULAI_DI_SINI_PEMULA.bat`](MULAI_DI_SINI_PEMULA.bat) (includes Option 5 for versioned PDF manuals), or drag `.zip`/`.pdf` onto [`MULAI_SKRIPSI_DRAG_AND_DROP.bat`](MULAI_SKRIPSI_DRAG_AND_DROP.bat).
 - **v2.x Upgrade:** Run [`UPDATE_OTOMATIS_KE_V3.bat`](UPDATE_OTOMATIS_KE_V3.bat) once (backs up `SOUL.md` &amp; `Creative DNA` automatically).
